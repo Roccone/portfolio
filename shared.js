@@ -9,9 +9,14 @@ $('.theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'
 theme(document.documentElement.dataset.theme||'light');
 
 (()=>{
-  const move=$('.move'), btn=$('.say-it');let layer,pin,form,place,at;
+  if(getComputedStyle(document.documentElement).getPropertyValue('--menu-feedback')){
+    const li=document.createElement('li');li.className='say';
+    li.innerHTML='<button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Feedback</span></button>';
+    $('.theme').closest('li').after(li);
+  }
+  const move=$('.move'), btns=all('.say-it');let layer,pin,form,place,at,btn=btns[0];
   function mode(o){
-    move.setAttribute('aria-pressed',!o);btn.setAttribute('aria-pressed',o);
+    move.setAttribute('aria-pressed',!o);btns.forEach(b=>b.setAttribute('aria-pressed',o));
     if(o&&!layer){layer=document.createElement('div');layer.className='catch';layer.onclick=e=>write(e.clientX,e.clientY);document.body.append(layer)}
     if(!o){layer?.remove();layer=null;close()}
   }
@@ -22,7 +27,7 @@ theme(document.documentElement.dataset.theme||'light');
     return {page:location.pathname,section:h.trim(),x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
   }
   function write(x,y){
-    place=target(x,y);at=[x+scrollX,y+scrollY];
+    note.textContent='';place=target(x,y);at=[x+scrollX,y+scrollY];
     if(!form){
       pin=document.createElement('div');pin.className='pin';
       form=document.createElement('form');form.className='composer';form.setAttribute('role','dialog');form.setAttribute('aria-label','Leave feedback');
@@ -43,11 +48,12 @@ theme(document.documentElement.dataset.theme||'light');
     console.info('Comment, not sent:',comment);
     pin=null;mode(false);btn.focus();const lost=()=>say('Comments are not connected yet, so this one was not sent. Please message René directly.');try{navigator.clipboard.writeText(comment.text+' ('+document.title+', '+comment.section+')').then(()=>say('Comments are not connected yet. Yours is copied: paste it in a message to René.'),lost)}catch{lost()};
   }
-  btn.onclick=e=>{
+  btns.forEach(b=>b.onclick=e=>{
+    btn=b;
     if(btn.getAttribute('aria-pressed')==='true')return mode(false);
     mode(true);
     if(e.detail===0)write(innerWidth/2,innerHeight/2);else say(matchMedia('(pointer:coarse)').matches?'Tap anywhere to leave feedback':'Click anywhere to leave feedback. Esc to stop');
-  };
+  });
   move.onclick=()=>mode(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&layer){e.stopImmediatePropagation();mode(false);btn.focus()}});
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all('.pin').forEach(p=>p!==pin&&p.remove())}});
