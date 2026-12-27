@@ -17,6 +17,14 @@ links.forEach(a=>a.addEventListener('click',e=>{if(e.detail&&Date.now()-since<40
 addEventListener('keydown',e=>{if(e.key==='Escape'&&list.classList.contains('is-open')){open(false);index.focus()}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.right,.index'))open(false)});
 
+let last=scrollY, down=false;
+function direction(){
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+  if(Math.abs(y-last)<8)return;
+  down=y>last;last=y;
+}
+addEventListener('keydown',e=>{if(e.key==='Tab'){down=false;where()}});
+
 function where(){
   let n=parts.filter(p=>p.getBoundingClientRect().top<100).length-1;
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=parts.length-1;
@@ -25,6 +33,7 @@ function where(){
   links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   $('.index b').textContent=parts[n].dataset.name;
   const cover=$('.cover'), top=innerWidth<768?n<1:cover&&cover.getBoundingClientRect().bottom>innerHeight-108;
-  index.classList.toggle('is-off',top&&!list.classList.contains('is-open'));
+  const reading=innerWidth<1200&&down&&!index.matches(':focus-visible');
+  index.classList.toggle('is-off',(top||reading)&&!list.classList.contains('is-open'));
 }
-addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();
+addEventListener('scroll',()=>{direction();where()},{passive:true});addEventListener('resize',where);where();

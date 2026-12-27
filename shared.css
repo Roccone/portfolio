@@ -34,6 +34,8 @@
 .index:hover .index-bar{border-color:var(--edge-on);background:var(--edge-on)}
 .index:focus-visible{outline:0}.index:focus-visible .index-bar{outline:3px solid var(--text);outline-offset:2px}
 .index small::before{--x:linear-gradient(to right,transparent,#000 18px calc(100% - 18px),transparent);--y:linear-gradient(transparent,#000 10px calc(100% - 10px),transparent);content:"";position:absolute;inset:-9px -20px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x) intersect,var(--y)}
+.index{transition:opacity .15s,visibility .15s}.index.is-off{opacity:0}
+@media (prefers-reduced-motion:reduce){.index{transition:none}}
 .index[aria-expanded=true]{opacity:0}
 .layers{padding:6px;border-color:#dcdcdc}
 [data-theme=dark] .layers{border-color:#4d4d4d}
