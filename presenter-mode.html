@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presenter Mode – René Capuzzo</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<style>
+:root{--bg:#f7f7f7;--dot:#cfcfcf;--frame:#c8c8c8;--panel:#fff;--img:#d6d6d6;--line:#767676;--soft:#d0d0d0;--track:#ececec;--text:#1f1f1f;--muted:#555;--blue:#0064ee;--active:#0d99ff;--tint:#e5f4ff;--variant:#8a38f5;--tag:#f9f9fa;--tag-line:#cbcbce;--tag-text:#27262b;color-scheme:light}
+[data-theme=dark]{--bg:#1c1c1c;--dot:#4a4a4a;--frame:#5c5c5c;--panel:#2a2a2a;--img:#444;--line:#9a9a9a;--soft:#4d4d4d;--track:#1c1c1c;--text:#f2f2f2;--muted:#c0c0c0;--blue:#3dadff;--tint:#17374f;--variant:#b07cff;--tag:#2b2b2d;--tag-line:#58585c;--tag-text:#f2f2f2;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "DM Sans",system-ui,sans-serif}
+body{background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px);background-size:20px 20px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(560px 200vh at 50% 50%,var(--bg) 66%,transparent)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.sr{position:absolute;left:-999px}.sr:focus{left:8px;top:8px;z-index:9;background:var(--panel);padding:8px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+
+.layers{background:var(--panel);border:1px solid var(--soft);border-radius:12px;padding:8px}
+.layers a{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:400;letter-spacing:.04em;white-space:nowrap;color:var(--muted);text-decoration:none;transition:margin-left .2s}
+.layers a svg{width:14px;height:14px}
+.layers a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.layers a[aria-current]{color:var(--blue);font-weight:500}
+.layers a[aria-current]{background:var(--tint);margin-left:16px}
+
+.index{position:fixed;right:24px;z-index:5;display:grid}
+.right{display:none;position:fixed;right:24px;bottom:24px;width:240px;max-height:calc(100vh - 48px);overflow:auto;border-radius:12px;box-shadow:0 8px 24px #0003;z-index:5}
+.right.is-open{display:block}
+.facts{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:32px;line-height:1.4}
+.facts dt{font-size:12px;color:var(--muted);margin-bottom:2px}
+
+.canvas{margin:0 232px;padding:48px 32px 160px}
+.col{--para:8px;--part:40px;--info:8px}
+.col{max-width:672px;margin:auto}
+.mono,.eyebrow,.pills li,.facts dt,.layers a,.gap strong{font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+h1{font-size:clamp(32px,3.6vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.rail{box-shadow:0 0 0 1px var(--ui-line)}
+.cover{--w:580px;position:relative;overflow:hidden;padding:calc(var(--w)*.315) 0 0;background:#e6d4b4 url(img/classroom.svg) 50% 15%/cover;border-bottom:1px solid var(--soft)}
+.cover::before{content:"";position:absolute;inset:0;background:#f7f2e873}
+[data-theme=dark] .cover::before{background:#14120f99}
+.desk{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w)*.17);background:url(img/desk.jpg) 50% 0/max(100%,1100px) 100%;-webkit-mask:linear-gradient(#0000,#000 8px);mask:linear-gradient(#0000,#000 8px)}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--w)*.17 - 3px);height:16px;background:linear-gradient(#0000,#3a22124d)}
+[data-theme=dark] .desk{filter:brightness(.72)}
+.laptop{position:relative;z-index:1;width:var(--w);margin:auto;padding-bottom:calc(var(--w)*.05)}
+.lid{position:relative;z-index:1;padding:calc(var(--w)*.017) calc(var(--w)*.017) calc(var(--w)*.026);background:#0b0c0d;border-radius:calc(var(--w)*.026) calc(var(--w)*.026) 4px 4px;box-shadow:0 0 0 1.5px #a9acb1,0 14px 34px #0005}
+.shot{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.01);background:#2c2d31}
+.win-t{filter:drop-shadow(0 8px 14px #0008)}
+.deck{position:absolute;left:0;right:0;bottom:calc(var(--w)*.05);height:0;perspective:calc(var(--w)*1.03);perspective-origin:50% calc(var(--w)*-.306)}
+.deck::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1400/660;transform-origin:top;transform:rotateX(56deg);background:url(img/keyboard.svg) 0 0/100% 100%;border-radius:0 0 13px 13px;box-shadow:0 20px 30px #0007}
+.tag{position:absolute;z-index:2;margin:0;display:flex;align-items:center;gap:9px;padding:8px 18px 8px 8px;background:var(--panel);color:var(--text);border:1px solid var(--soft);border-radius:28px 28px 28px 4px;font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap;box-shadow:0 4px 14px #0003}
+.tag i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal;font-size:14px;font-weight:600;color:#1d2a44}
+.st{right:92%;bottom:76%;flex-direction:row-reverse;padding:8px 8px 8px 18px;border-radius:28px 28px 4px 28px}.st i{background:#93d0fb}
+.ss{left:87.5%;bottom:52%}.ss i{background:#f9d650}
+.col .co{width:124px;margin:0 0 20px;border-radius:0;background:none}
+[data-theme=dark] .co{filter:brightness(0) invert(1)}
+.step{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pills li{font-size:12px;font-weight:400;line-height:15px;letter-spacing:.02em;padding:4px 8px;border:1px solid var(--tag-line);border-radius:4px;background:var(--tag);color:var(--tag-text)}
+.part{padding-top:112px}
+header+.part{padding-top:64px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;letter-spacing:.12em;color:var(--muted);margin-bottom:20px}
+.eyebrow svg{width:16px;height:16px}
+.col{--out:24px;--over:14px;--sq:11px}
+.part>h2.eyebrow{position:relative;margin-bottom:44px}
+.part>h2.eyebrow::after{content:"";--ink:var(--frame);position:absolute;z-index:-1;pointer-events:none;top:calc(100% + 10px - var(--over));left:calc(-1*(var(--out) + var(--over)));right:calc(-1*(var(--out) + var(--over)));height:140px;
+  background:linear-gradient(var(--ink),var(--ink)) 0 var(--over)/100% 1px,linear-gradient(var(--ink) 35%,transparent) var(--over) 0/1px 95px,linear-gradient(var(--ink) 35%,transparent) calc(100% - var(--over)) 0/1px 100%;background-repeat:no-repeat}
+.part>h2.eyebrow::before{content:"";--ink:var(--frame);--in:calc(var(--sq) - 4px);--off:calc((var(--sq) - 1px)/2);position:absolute;pointer-events:none;top:calc(100% + 10px - var(--off));left:calc(-1*(var(--out) + var(--off)));right:calc(-1*(var(--out) + var(--off)));height:var(--sq);
+  background:linear-gradient(#fff,#fff) 2px 2px/var(--in) var(--in),linear-gradient(#fff,#fff) calc(100% - 2px) 2px/var(--in) var(--in),linear-gradient(var(--ink),var(--ink)) 0 0/var(--sq) var(--sq),linear-gradient(var(--ink),var(--ink)) 100% 0/var(--sq) var(--sq);background-repeat:no-repeat}
+.part.is-now>h2.eyebrow::before,.part.is-now>h2.eyebrow::after{--ink:var(--active)}
+.eyebrow.small svg{width:14px;height:14px}
+.eyebrow.small{font-size:12px;letter-spacing:.08em;margin-bottom:12px}
+.is-now>h2.eyebrow{color:var(--blue)}
+.title{font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin-bottom:24px;text-wrap:balance}
+.col p+p{margin-top:var(--para)}
+.col .title+p{margin-top:0}
+.col img{display:block;width:100%;height:auto;margin-top:32px;border-radius:12px;background:var(--img)}
+.sum{margin-top:var(--part);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 14px;align-content:start;padding:24px 20px;background:var(--panel);border:1px solid var(--soft);border-radius:12px}
+.sum>div>svg{color:var(--blue);margin-top:2px}
+.sum>div>:not(svg){grid-column:2}
+.sum h4{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:6px}
+.sum p,.sum li{font-size:15px;line-height:1.55}
+.sum li{position:relative;padding-left:16px}
+.sum li+li{margin-top:6px}
+.sum li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:currentColor}
+.sum .big{display:block;font-size:40px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.origin{display:flex;gap:14px;margin-top:16px;padding:20px;border:1px solid color-mix(in srgb,var(--active) 55%,var(--tint));border-radius:12px;background:var(--tint)}
+.origin svg{color:var(--blue);margin-top:3px}
+.pair{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair>*{border:1px solid var(--soft);padding:20px 24px 24px;background:var(--panel);border-radius:12px}
+.pair h3{font-size:16px;font-weight:600}
+.pair p{font-size:15px;line-height:1.55}
+.links a{display:block;padding:0;overflow:hidden;text-decoration:none}
+.col .links img{margin:0;border-radius:0;aspect-ratio:16/9;object-fit:cover}
+.links .body{display:grid;justify-items:start;gap:12px;padding:20px}
+.links h3{font-size:18px;line-height:1.35;text-wrap:pretty}
+.links a:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.chip{font-size:12px;line-height:15px;letter-spacing:.02em;padding:4px 8px;border:1px solid var(--tag-line);border-radius:4px;background:var(--tag);color:var(--tag-text);font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:64px}
+.steps .top{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;padding:24px 0 16px;background:var(--bg)}
+.no{flex:none;width:76px;font-size:26px;font-weight:600;line-height:1;color:var(--blue)}
+.steps h3{font-size:20px;font-weight:600;line-height:1.3}
+.steps .txt{padding-left:76px}
+.col .steps p{margin-top:0}.col .steps p+p{margin-top:var(--para)}
+.steps img{margin-top:24px}
+.notes{--small:16px;--large:28px;--navy:#14144b;padding:20px;border-radius:12px;background:#e6e7ec;color:var(--navy)}
+.notes-card{min-height:406px;padding:20px 24px 24px;background:#fff;border-radius:10px}
+.notes-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:16px}
+.notes-top button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;font:inherit;font-weight:600;line-height:1;color:inherit;background:#fff;border:1px solid #8a8aa5;border-radius:6px;cursor:pointer}
+.notes-top button:hover{background:#f1f1f7}
+.notes-top [aria-pressed=true],.notes-top [aria-pressed=true]:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.notes-top svg{width:20px;height:20px}
+.notes .notes-top button:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:none}
+.notes-text{font-size:var(--small);line-height:1.35;transition:font-size .3s cubic-bezier(.2,.8,.3,1)}
+.notes.is-large .notes-text{font-size:var(--large)}
+.col .notes-text p{margin:0 0 .7em;font-size:inherit;line-height:inherit;color:inherit}
+.col .notes-text ul{margin:0;padding:0;list-style:none;display:grid;gap:.45em}
+.col .notes-text li{position:relative;margin:0;padding:0 0 0 .8em;font-size:inherit;line-height:inherit;color:inherit}
+.notes-text li::before{content:"*";position:absolute;left:0}
+.beam{position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
+.col .beam img{display:block;margin:0}
+.beam i{position:absolute;left:calc(var(--x)/986*100%);top:calc(var(--y)/716*100%);width:calc(var(--w)/986*100%);height:calc(var(--h)/716*100%);border-radius:6px;box-shadow:0 0 0 1200px #0a0d12;opacity:0;pointer-events:none}
+.beam.is-in:not(.is-paused,.is-held) i{animation:beam 6s ease-in-out infinite}
+.beam.is-held i{opacity:.45}
+@keyframes beam{0%,56%,100%{opacity:0}67%,89%{opacity:.45}}
+.pause{display:flex;align-items:center;gap:6px;min-height:32px;margin:calc(var(--part) - 7px) -8px calc(var(--info) - 7px) auto;padding:0 8px;font:12px/18px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:6px;cursor:pointer}
+.pause:hover{color:var(--text)}.pause svg{width:14px;height:14px}
+.look-img{position:relative;isolation:isolate}.col .look img{margin:0}
+.look i{position:absolute;pointer-events:none}
+.shade{inset:0;border-radius:12px;background:#0a0d12;opacity:0;transition:opacity .25s}
+.look:has(.is-on) .shade{opacity:.58}
+.spot{left:calc(var(--x)/989*100%);top:calc(var(--y)/672*100%);width:calc(var(--w)/989*100%);height:calc(var(--h)/672*100%);background:url(img/teacher-view.jpg) calc(var(--x)/(989 - var(--w))*100%) calc(var(--y)/(672 - var(--h))*100%)/calc(989/var(--w)*100%) calc(672/var(--h)*100%);opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.spot.is-on{opacity:1;z-index:1;outline:2px solid var(--active)}
+.spot.is-big{transform:scale(var(--z));box-shadow:0 14px 34px #000a}
+.spot.is-big::after{content:"";position:absolute;inset:-5px;--b:linear-gradient(var(--active),var(--active));--f:linear-gradient(#fff,#fff);background:var(--f) 1.5px 1.5px/6px 6px,var(--f) calc(100% - 1.5px) 1.5px/6px 6px,var(--f) 1.5px calc(100% - 1.5px)/6px 6px,var(--f) calc(100% - 1.5px) calc(100% - 1.5px)/6px 6px,var(--b) 0 0/9px 9px,var(--b) 100% 0/9px 9px,var(--b) 0 100%/9px 9px,var(--b) 100% 100%/9px 9px;background-repeat:no-repeat}
+.col .steps .hint{margin:var(--part) 0 var(--info);text-align:right;font:12px/18px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.look-cards{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.look-cards button{display:grid;align-content:start;gap:4px;padding:14px;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--soft);border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.look-cards b{font-size:16px;font-weight:600;line-height:1.4}.look-cards span{font-size:14px;line-height:1.45;color:var(--muted)}
+.look-cards button.is-on{border-color:var(--active)}
+.look-cards [aria-pressed=true]{border-color:var(--active);box-shadow:inset 0 0 0 1px var(--active);background:var(--tint)}
+.look-cards [aria-pressed=true] b{color:var(--blue)}.look-cards [aria-pressed=true] span{color:var(--text)}
+.results{margin-top:var(--part);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.result{position:relative;display:grid;align-content:space-between;justify-items:start;gap:12px;padding:20px 24px;background:var(--panel);border:1px solid var(--soft);border-radius:12px}
+.col .result p{margin:0;font-size:15px;line-height:1.55;text-wrap:balance}
+.figure{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.figure.word{font-size:44px;line-height:56px;white-space:nowrap}
+.path{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0;padding:0;list-style:none;font-size:14px;line-height:23px;font-weight:500}
+.path li{display:flex;align-items:center;gap:8px}.path svg{width:14px;height:14px;color:var(--blue)}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ten{display:flex;gap:3px;padding-bottom:3px}
+.ten svg{width:20px;height:20px;stroke:var(--line);stroke-width:1.5;fill:none;transition:fill .25s,stroke .25s}
+.ten .on{fill:var(--blue);stroke:var(--blue)}
+.did{margin-top:var(--part);display:grid;gap:40px}
+.did>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 32px}
+.did dd::first-letter{text-transform:uppercase}
+.did svg{grid-column:1/-1;width:22px;height:22px;color:var(--blue);margin-bottom:16px}
+.did dt{font-size:20px;font-weight:600;line-height:1.3;text-wrap:balance}
+.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
+.plans>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}
+.plans svg{margin-bottom:6px}
+.did.tight{gap:0}
+.tight>div{padding:10px 0;border-top:1px solid var(--soft);align-items:baseline}
+.tight>div:first-child{padding-top:0;border-top:0}.tight>div:last-child{padding-bottom:0}
+.tight dt{font-size:18px}
+.col .lead-in{margin:var(--part) 0 20px}
+.eyebrow.set-name{color:var(--variant);margin-bottom:8px;scroll-margin-top:80px}
+.col .asks.variants{margin:0;padding:24px;border:1px dashed var(--variant);border-radius:8px}
+.asks,.said{margin:20px 0 0 40px;display:grid;justify-items:start;gap:12px}
+.bubble{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;padding:14px 24px 16px 14px;background:var(--panel);border:1px solid var(--soft);border-radius:28px 28px 28px 4px;box-shadow:0 2px 6px #0000000f}
+.pic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--soft);background:#fafafa}
+.col .pic img{width:100%;margin:0;border-radius:0;background:none}
+.pic:not(.two){box-shadow:0 0 0 1px var(--soft)}
+.pic.two{background:var(--blue);box-shadow:none;color:var(--panel);font-size:12px;font-weight:600}
+.bubble .who{font-size:14px;font-weight:600;line-height:1.5}
+.col .bubble p{margin:0;font-size:16px;font-weight:400;line-height:1.5;text-wrap:pretty}
+.stack{margin-top:var(--part);display:grid;gap:12px}
+.stack>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px 14px;padding:24px;background:var(--panel);border:1px solid var(--soft);border-radius:12px}
+.stack svg{color:var(--blue);margin-top:2px}
+.stack h3{font-size:16px;font-weight:600;line-height:1.5}
+.stack p{grid-column:2}
+.gap{margin-top:24px;aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:4px;padding:16px;text-align:center;background:var(--img);border:1px dashed var(--line);border-radius:12px;font-size:16px;line-height:1.4}
+.gap strong{font-size:12px}.gap small{font-size:14px}
+
+
+@media (max-width:1199px){
+  body::before{left:var(--rail)}
+  .canvas{margin:0 0 0 var(--rail)}
+  .cover{padding-left:var(--rail)}
+  .layers a{min-height:40px}
+}
+@media (max-width:860px){.index,.right{right:12px}}
+@media (max-width:1199px){.col{--out:16px;--over:10px}}
+@media (min-width:768px) and (max-width:1000px){.cover{--w:450px}.st{right:88%}}
+@media (max-width:767px){
+  .col{--out:8px;--over:7px;--sq:9px}.part>h2.eyebrow{margin-bottom:36px}
+  body{background-image:none}
+  .canvas{margin:0;padding:48px 16px 160px}
+  .title{font-size:26px}.cover{--w:min(310px,86vw)}
+  .tag{gap:5px;padding:4px 10px 4px 4px;font-size:12px;border-radius:22px 22px 22px 3px}.tag i{width:22px;height:22px;font-size:11px}.look-cards{grid-template-columns:1fr;gap:8px}.look-cards button{padding:12px 14px;gap:2px}
+  .st{right:64%;bottom:80%;padding:4px 4px 4px 10px;border-radius:22px 22px 3px 22px}.ss{left:auto;right:calc((var(--w) - 100vw)/2 + 5px);bottom:50%}.ss span{width:min-content;white-space:normal}
+  .index{right:16px}.right{right:16px;bottom:76px;max-height:calc(100vh - 92px)}
+  .part{padding-top:80px}header+.part{padding-top:56px}
+  .no{width:48px}.steps .txt{padding-left:0}
+}
+.index.is-off{visibility:hidden}
+@media (max-width:480px){
+  .sum,.pair,.did>div{grid-template-columns:minmax(0,1fr)}
+  .sum{gap:12px}.did{gap:32px}.did>div{gap:6px 0}.did svg{margin-bottom:6px}
+  .col{--part:32px}
+  .result{padding:20px}
+  .asks,.said{margin-left:16px}
+  .col .asks.variants{padding:12px}
+  .notes{--large:24px;padding:12px}.notes-card{min-height:0;padding:14px 16px 20px}
+}
+@media (prefers-reduced-motion:reduce){.look *,.notes *,.layers a{transition:none!important}.beam i{animation:none!important;opacity:.45}.pause{display:none}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="next.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<nav class="rail" aria-label="Main">
+  <ul>
+    <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Home</span></a></li>
+    <li><a href="#" aria-current="true" data-note="The Work page is not ready yet. The projects are on Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg><span>Work</span></a></li>
+    <li><a href="#" data-note="The About page is not ready yet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>About</span></a></li>
+  </ul>
+  <ul>
+    <li><button class="theme" type="button" aria-label="Dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><span>Dark</span></button></li>
+    <li class="phone"><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+  <ul class="links">
+    <li><button type="button" data-mail="renecapuzzo@gmail.com" aria-label="Copy email: renecapuzzo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email</span></button></li>
+    <li><a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <figure class="cover">
+    <div class="desk"></div>
+    <div class="laptop">
+      <div class="lid"><svg class="shot" viewBox="5 12 1274 708" role="img" aria-label="A laptop on the teacher’s desk, in front of the class. On the screen, a small Teacher View window with the current slide, the next slide and notes, on top of the full-screen lesson the class sees"><clipPath id="win-s"><rect x="72" y="143" width="1184" height="524" rx="9"/></clipPath><clipPath id="win-t"><rect x="27" y="66" width="495" height="408" rx="11"/></clipPath><g transform="translate(18 156) scale(1.054) translate(-72 -143)"><image href="img/presenter-full.jpg" width="1280" height="720" clip-path="url(#win-s)"/></g><g class="win-t" transform="translate(16 24) scale(1.24) translate(-27 -66)"><image href="img/presenter-full.jpg" width="1280" height="720" clip-path="url(#win-t)"/></g></svg>
+        <p class="tag st"><i aria-hidden="true">T</i><span>What<br>teachers see</span></p>
+        <p class="tag ss"><i aria-hidden="true">S</i><span>What<br>students see</span></p>
+      </div>
+      <div class="deck"></div>
+    </div>
+  </figure>
+  <div class="canvas">
+  <article class="col">
+    <header>
+      <img class="co" src="img/lessonup-logo.png" width="226" height="42" alt="LessonUp">
+      <h1>A Teacher-Centred Presenter Mode used by 70%+ of active teachers.</h1>
+      <ul class="pills" aria-label="Project tags"><li>Web app</li><li>User research</li><li>UX and interaction design</li></ul>
+      <dl class="facts"><div><dt>Role</dt><dd>UX and UI</dd></div><div><dt>Date</dt><dd>February 2025</dd></div></dl>
+    </header>
+
+    <section class="part" id="tldr" data-name="TL;DR">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>TL;DR</h2>
+      <h3 class="step">Teacher View – Presenter Mode for LessonUp</h3>
+      <p>At LessonUp, I designed and introduced a new <strong>Teacher View</strong> to help teachers reduce interruptions during lessons and keep students focused.</p>
+      <div class="sum">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.1"/></svg><h4>Challenge</h4><p>Teachers need to minimise classroom interruptions. Regaining students’ attention once it’s lost can take time and is often difficult.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><h4>Solution</h4>
+          <ul>
+            <li>Introduced a Teacher View (which didn’t exist before in LessonUp).</li>
+            <li>Improved notes readability so teachers can check them comfortably while standing or walking.</li>
+          </ul></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V9M17 20V4"/></svg><h4>Impact</h4><p><span class="big">70%+</span> of active teachers currently use it during class.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><h4>My role</h4><p>Problem framing, interaction design, user interface design, usability improvements and collaboration with developers.</p></div>
+      </div>
+      <p class="origin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 14h9"/></svg><span>This project started as a Labs Day experiment — a day where designers and developers team up to explore new ideas.</span></p>
+    </section>
+
+    <section class="part" id="problem" data-name="Problem">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>Problem</h2>
+      <p class="title">Teachers face two recurring challenges when presenting lessons:</p>
+      <div class="stack">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.500h.1M12 10.500h.1M16 10.500h.1"/></svg><h3>Internal challenge</h3><p>Especially for new or trainee teachers, it’s easy to forget key talking points under classroom pressure. Losing the thread can impact confidence and classroom control.</p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12C5 7.500 8.300 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.800 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>External challenge</h3><p>Students’ attention is fragile. Even small interruptions—like fumbling with software—can break focus, and it’s difficult to bring the class back on track.</p></div>
+      </div>
+      <p class="lead-in">To guide the design, I asked myself:</p>
+      <h3 class="eyebrow small set-name" id="questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg>Key questions</h3>
+      <ul class="asks variants">
+        <li class="bubble"><span class="pic"><img src="img/rene-logo.png" width="120" height="120" alt=""></span><div><div class="who">René</div><p>What do teachers truly need from a presenter mode that mainstream tools don’t provide?</p></div></li>
+        <li class="bubble"><span class="pic"><img src="img/rene-logo.png" width="120" height="120" alt=""></span><div><div class="who">René</div><p>How can we reduce interruptions and help teachers stay confident in class?</p></div></li>
+        <li class="bubble"><span class="pic"><img src="img/rene-logo.png" width="120" height="120" alt=""></span><div><div class="who">René</div><p>How can LessonUp stand out as a teaching-first platform?</p></div></li>
+      </ul>
+    </section>
+
+    <section class="part" id="solution" data-name="Solution">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>Solution</h2>
+      <p class="title">Introducing a brand-new Teacher View (Presenter Mode) — a first for LessonUp.</p>
+      <p>Until then, the platform didn’t have a dedicated presentation mode at all.</p>
+      <p>From there, we optimised the experience around usability and classroom focus:</p>
+      <ol class="steps">
+        <li><div class="top"><span class="no" aria-hidden="true">01</span><h3>Introducing Presenter Mode</h3></div><div class="txt">
+          <p>A dedicated teacher-only view for presenting lessons — centralising notes, navigation, and controls in one space.</p>
+          <p>This gave LessonUp a <strong>new core feature</strong> to match and surpass competitors.</p>
+          <div class="look">
+            <p class="hint">Pick a card to look closer</p>
+            <div class="look-img"><img src="img/teacher-view.jpg" width="989" height="672" loading="lazy" alt="Teacher View window: current slide and lesson controls on the left, next slide and notes on the right"><i class="shade"></i><i class="spot" style="--x:612;--y:322;--w:366;--h:342;--z:1.14;transform-origin:100% 100%"></i><i class="spot" style="--x:2;--y:556;--w:179;--h:58;--z:1.5;transform-origin:0 100%"></i><i class="spot" style="--x:2;--y:611;--w:598;--h:58;--z:1.14;transform-origin:0 100%"></i></div>
+            <div class="look-cards">
+              <button type="button" aria-pressed="false"><b>Notes</b><span>Key talking points that only the teacher sees.</span></button>
+              <button type="button" aria-pressed="false"><b>Navigation</b><span>Move through the lesson and see which slide you are on.</span></button>
+              <button type="button" aria-pressed="false"><b>Controls</b><span>Manage student responses without leaving the view.</span></button>
+            </div>
+          </div>
+        </div></li>
+        <li><div class="top"><span class="no" aria-hidden="true">02</span><h3>Reopenable Presenter View</h3></div><div class="txt">
+          <p>Teachers can open and close the presenter window anytime without disrupting the lesson.</p>
+          <p>LessonUp became the <strong>only platform in our industry to allow reopening</strong> without restarting.</p>
+          <button type="button" class="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause animation</span></button>
+          <div class="beam" style="--x:200;--y:365;--w:252;--h:105"><img src="img/teacher-view-open.jpg" width="986" height="716" loading="lazy" alt="Lesson in progress with the settings menu open. The pointer is on “Open”, which opens Teacher View in a new window"><i></i></div>
+        </div></li>
+        <li><div class="top"><span class="no" aria-hidden="true">03</span><h3>Readable Notes Anywhere</h3></div><div class="txt">
+          <p>Teachers can enlarge their notes with one click, making them visible while walking or standing.</p>
+          <blockquote class="said"><div class="bubble"><span class="pic two" aria-hidden="true">LT</span><div><footer class="who">Teacher feedback</footer><p>“Being able to see my notes from across the room is a game-changer.”</p></div></div></blockquote>
+          <p class="hint">Try “Large text”</p>
+          <div class="notes" role="group" aria-label="Notes from Teacher View">
+            <div class="notes-card">
+              <div class="notes-top"><strong>Notes</strong><button type="button" aria-pressed="false">Large text<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M17 17l4 4M11 8v6M8 11h6"/></svg></button></div>
+              <div class="notes-text"><p>Things to remember:</p>
+                <ul><li>Upcoming class subject</li><li>Change of schedule for counselling</li><li>Bring notebook and pen</li><li>No phones allowed</li><li>Ask parents for written permission</li></ul></div>
+            </div>
+          </div>
+        </div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="impact" data-name="Impact">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>Impact</h2>
+      <p class="title">Early feedback from teachers has been highly positive.</p>
+      <p>They found the Teacher View more reliable and less disruptive than other platforms, and usability improvements directly supported classroom flow.</p>
+      <div class="results">
+      <div class="result">
+        <p>Active teachers currently using it during class<span class="unseen">: 70%+</span></p>
+        <div class="figure" aria-hidden="true">70%+</div>
+        <div class="ten" aria-hidden="true"><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg class="on" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.200-7.500 8-7.500s8 2.500 8 7.500z"/></svg></div>
+      </div>
+      <div class="result">
+        <p>What began as a Labs Day experiment is now a</p>
+        <div class="figure word">Pro feature</div>
+        <ol class="path"><li>Labs Day</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Roadmap</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Pro</li></ol>
+      </div>
+      </div>
+    </section>
+
+    <section class="part" id="next" data-name="What’s next">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>What’s next</h2>
+      <p class="title">We laid the groundwork for future extensions:</p>
+      <dl class="did plans">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.700-4 3-6 6.500-6s5.800 2 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .800 3.200 2.600 3.600 5.500"/></svg><dt>Collaboration Mode</dt><dd>Multiple teachers (or assistants/trainees) will be able to co-present the same lesson, controlling it from their own devices.</dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><dt>Smooth Control &amp; Privacy</dt><dd>Teachers will be able to privately review student answers and track progress in self-paced lessons. This helps protect anonymity, reduce bullying risks, and encourage participation.</dd></div>
+      </dl>
+    </section>
+
+    <section class="part" id="role" data-name="My contribution">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>My contribution</h2>
+      <p class="title">I led the UX and UI side of the project, including:</p>
+      <dl class="did tight">
+        <div><dt>Problem framing</dt><dd>defining teacher pain points and shaping design questions.</dd></div>
+        <div><dt>Interaction design</dt><dd>exploring flows for presenting and reopening the Teacher View.</dd></div>
+        <div><dt>Interface design</dt><dd>creating layouts that balance clarity, readability, and classroom use.</dd></div>
+        <div><dt>Usability improvements</dt><dd>refining details like note resizing and interruption-free controls.</dd></div>
+        <div><dt>Collaboration with 3 developers</dt><dd>working closely to ensure technical feasibility and prepare the foundation for future features like Collaboration Mode.</dd></div>
+      </dl>
+    </section>
+
+    <section class="part" id="also" data-name="See also">
+      <h2 class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>See also</h2>
+      <div class="pair links next-case">
+        <a href="so24.html"><img src="img/so24-full.jpg" width="1100" height="618" loading="lazy" alt=""><div class="body"><div class="by"><span class="who"><img src="img/so24-logo.png" width="168" height="168" loading="lazy" alt="">Personal project</span><span class="chip">Shipped</span></div><h3>Building So24</h3></div></a>
+        <a href="video-component.html"><img src="img/video-full.jpg" width="1100" height="668" loading="lazy" alt=""><div class="body"><div class="by"><span class="who"><img class="rocket" src="img/lessonup-logo.png" width="226" height="42" loading="lazy" alt="">LessonUp</span><span class="chip">Redesign</span></div><h3>Questioning the video component</h3></div></a>
+      </div>
+    </section>
+  </article>
+  </div>
+</main>
+
+<button class="index" type="button" aria-expanded="false" aria-controls="side"><small>Index</small><span class="index-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg><b>TL;DR</b></span></button>
+<aside class="right" id="side" aria-label="Index">
+  <nav class="layers" aria-label="Sections"><ul></ul></nav>
+</aside>
+<p class="note" role="status"></p>
+
+<div class="toolbar" role="group" aria-label="Tools">
+  <button class="move" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 6-6 2.500L10.500 19z"/></svg><span>Move</span></button>
+  <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
+</div>
+<script src="shared.js"></script>
+<script src="case.js?4"></script>
+<script>
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-in',e.isIntersecting)),{threshold:.5});
+all('.beam').forEach(b=>{
+  seen.observe(b);
+  const p=b.previousElementSibling, part=b.querySelector('i');
+  const hold=on=>{
+    const from=getComputedStyle(part).opacity;
+    part.getAnimations().forEach(a=>{if(!a.animationName)a.cancel()});
+    b.classList.toggle('is-held',on);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    part.animate([{opacity:from},{opacity:on?.45:0}],{duration:300,easing:'ease-out'});
+  };
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')hold(true)};
+  b.onpointerleave=e=>{if(e.pointerType==='mouse')hold(false)};
+  p.onclick=()=>{const off=b.classList.toggle('is-paused');
+    p.lastElementChild.textContent=off?'Play animation':'Pause animation';
+    p.querySelector('path').setAttribute('d',off?'M8 5l11 7-11 7z':'M8 5v14M16 5v14')};
+});
+
+const result=$('.result');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const figure=$('.figure'), ten=all('.ten svg');
+  const show=n=>{figure.textContent=n+'%'+(n===70?'+':'');ten.forEach((t,i)=>t.classList.toggle('on',(i+1)*10<=n))};
+  show(0);
+  new IntersectionObserver((es,o)=>{
+    if(!es.some(e=>e.isIntersecting))return;
+    o.disconnect();
+    const start=performance.now()+300, step=now=>{
+      const t=Math.min(1,Math.max(0,(now-start)/1500));
+      show(Math.round(70*(1-(1-t)**2)));
+      if(t<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  },{threshold:1,rootMargin:'0px 0px -12% 0px'}).observe(result);
+}
+
+all('.notes button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.closest('.notes').classList.toggle('is-large')));
+
+all('.look').forEach(look=>{
+  const cards=[...look.querySelectorAll('button')], spots=[...look.querySelectorAll('.spot')];
+  let over=-1, picked=-1;
+  const draw=()=>{const now=over<0?picked:over;
+    spots.forEach((s,i)=>{s.classList.toggle('is-on',i===now);s.classList.toggle('is-big',i===now&&i===picked)});
+    cards.forEach((c,i)=>{c.classList.toggle('is-on',i===now);c.setAttribute('aria-pressed',i===picked)})};
+  cards.forEach((c,i)=>{
+    c.onpointerenter=e=>{if(e.pointerType==='mouse'){over=i;draw()}};
+    c.onpointerleave=c.onblur=()=>{over=-1;draw()};
+    c.onfocus=()=>{if(c.matches(':focus-visible')){over=i;draw()}};
+    c.onclick=()=>{picked=picked===i?-1:i;draw()};
+  });
+});
+
+</script>
+</body>
+</html>

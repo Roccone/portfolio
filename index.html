@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>René Capuzzo – Product designer</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<style>
+:root{--bg:#f7f7f7;--panel:#fff;--img:#d6d6d6;--figure:#c2c2c2;--line:#767676;--soft:#d0d0d0;--track:#ececec;--text:#1f1f1f;--muted:#555;--blue:#0d99ff;--second:#b93a08;--second-bg:#ffedd6;--second-line:#fbbd7c;--quiet:#fff;--quiet-line:#dcdcdc;--pink:#cf1f66;--view:570px;--gap:clamp(36px,5.5vh,60px);--variant:#8a38f5;--tag:#f9f9fa;--tag-line:#cbcbce;--tag-text:#27262b;--lift:0 1px 2px #0000001a,0 6px 16px #00000014;color-scheme:light}
+[data-theme=dark]{--bg:#1c1c1c;--panel:#2a2a2a;--img:#444;--figure:#5a5a5a;--line:#9a9a9a;--soft:#4d4d4d;--track:#1c1c1c;--text:#f2f2f2;--muted:#c0c0c0;--blue:#0d99ff;--second:#fdba74;--second-bg:#7d2e12;--second-line:#c2410c;--quiet:#383c41;--quiet-line:#383c41;--variant:#b07cff;--tag:#2b2b2d;--tag-line:#58585c;--tag-text:#f2f2f2;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.sr{position:absolute;left:-999px}.sr:focus{left:8px;top:8px;z-index:9;background:var(--panel);padding:8px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.bar{display:none}
+
+.top{position:fixed;right:24px;top:24px;padding:6px;display:flex;align-items:center;gap:12px;z-index:6;border-radius:12px;background:var(--ui);color:var(--ui-text);box-shadow:0 4px 16px #0004}
+.top>:focus-visible{outline-color:#fff;outline-offset:-3px}
+.prof{display:flex;align-items:center;padding:0 0 0 6px;border:0;background:none;border-radius:22px;min-height:44px}
+.prof b,.me b{overflow:hidden;border-radius:50%;background:#fafafa;z-index:1}.prof b{width:34px;height:34px}
+.prof img,.me img{display:block;width:100%;height:auto}
+.prof span{width:38px;height:32px;margin-left:-12px;padding-left:12px;border-radius:0 16px 16px 0;background:#444;display:grid;place-items:center}
+.tools-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#444;color:var(--ui-text);font-weight:500}
+.tools-btn:hover,.tools-btn[aria-expanded=true]{background:#555}
+.prof svg{width:14px;height:14px;stroke-width:2}
+.pop{position:absolute;right:0;top:64px;color:var(--text);width:232px;padding:6px;background:var(--panel);border:1px solid var(--soft);border-radius:16px;box-shadow:0 8px 24px #0003}
+.pop p{padding:10px 10px 4px;font-size:13px;color:var(--muted)}
+.me{display:flex;align-items:center;gap:12px;padding:10px 10px 14px;border-bottom:1px solid var(--soft)}
+.me b{width:40px;height:40px}
+.me span{display:grid;line-height:1.35}
+.me small{font-size:13px;color:var(--muted)}
+.pop button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:6px;background:none;text-align:left;font-size:15px}
+.pop button:hover:not(:disabled){background:var(--bg)}
+.pop button:disabled{color:var(--muted);cursor:default}
+
+.right{display:none;position:fixed;right:24px;top:92px;width:288px;max-height:calc(100vh - 116px);padding:20px;background:var(--panel);border:1px solid var(--soft);border-radius:12px;box-shadow:0 8px 24px #0003;overflow:auto;flex-direction:column;gap:20px;z-index:5}
+.right>section+section,.motion,.export{border-top:1px solid var(--soft);padding-top:20px}
+.right>*{flex:none}
+.right.is-open{display:flex}
+.right.is-photo .export,.right.is-photo .motion{display:none}
+.motion label{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px}.motion input{width:20px;height:20px;margin:0;accent-color:var(--fill)}
+.close{min-height:48px;margin-top:4px;border:2px solid var(--second-line);border-radius:16px;background:var(--second-bg);color:var(--second);font-weight:600}
+.right h2{font-size:14px}
+.photo-tools{display:grid;gap:16px}
+.fhead{display:flex;justify-content:space-between;align-items:center;min-height:24px}
+.reset{min-height:24px;padding:0 4px;border:0;background:none;font-size:13px;text-decoration:underline}
+.size{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.size label{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;background:var(--track);border-radius:8px;font-size:14px;color:var(--muted)}
+.size label:focus-within{outline:3px solid var(--text)}
+.size input{width:100%;min-width:0;border:0;background:none;color:var(--text);outline:0;appearance:textfield;-moz-appearance:textfield}
+.size input::-webkit-inner-spin-button{appearance:none}
+.flip{justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:8px;background:var(--track)}.flip:hover{border-color:var(--line)}
+.flip[aria-pressed=true]{border-color:var(--fill);box-shadow:inset 0 0 0 1px var(--fill)}[data-theme=dark] .flip[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--track);border-radius:8px}
+.seg label{position:relative;display:grid;place-items:center;min-height:40px;font-size:13px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--panel);border-color:var(--line);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--text);outline-offset:2px}
+.export{display:grid;gap:16px}
+.btn{display:grid;place-items:center;min-height:44px;border-radius:6px;background:var(--text);color:var(--panel);text-decoration:none;font-size:15px}
+
+.canvas{overflow-x:clip;margin-left:var(--rail);padding:24px 24px 104px}
+.sheet{position:relative;max-width:1720px;margin:auto;display:grid;grid-template-columns:minmax(0,25fr) minmax(0,75fr);column-gap:clamp(48px,5.5vw,104px)}
+h1{grid-column:1/-1;justify-self:start;max-width:min(22.4em,calc(100% - 232px));border:1px solid var(--soft);padding:8px 16px;font-size:clamp(28px,min(2.9vw,5.4vh),52px);font-weight:400;line-height:1.2;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
+h1 strong{color:var(--text)}
+.label{display:flex;align-items:center;gap:6px;height:24px;font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
+.label svg{width:16px;height:16px}
+.face{grid-area:2/1;padding-top:var(--gap);display:flex}
+.col{grid-area:2/2;display:flex;flex-direction:column}
+.wins{grid-area:3/1/4/3}
+.btns,.wins{padding-top:calc(var(--gap) - 32px)}
+.work .label,.wins .label,.btns .label{margin-bottom:8px}
+.work{flex:1;padding-top:28px;display:flex;flex-direction:column}
+.view{position:relative;grid-area:4/1/5/3;justify-self:end;width:var(--view);max-width:100%;margin-top:24px;border-radius:0 8px 8px 0;overflow:hidden}
+.view img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.view .dusk,[data-theme=dark] .view .day{display:none}[data-theme=dark] .view .dusk{display:block}
+@media (min-width:1200px){
+  .canvas{padding-bottom:24px}
+  .sheet{--strip:96px;height:calc(100vh - 48px);min-height:720px;grid-template-rows:auto minmax(0,1fr) auto}
+  .col{grid-area:2/2/4/3;padding-bottom:calc(var(--strip) + 24px);min-height:0}
+  .wins{grid-area:3/1}
+  .wins .set{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .view{grid-area:3/2;align-self:end;margin:0}
+  .work,.tabset,.case{min-height:0}
+}
+@media (max-width:767px),(min-width:1200px) and (max-width:1411px){:root{--view:411px}}
+@media (min-width:1800px) and (min-height:960px){.sheet{--strip:128px}:root{--view:760px}}
+@media (min-width:1200px){.toolbar{left:min(50% + var(--rail)/2,100% - var(--view) - 92px - max(24px,(100% - var(--rail) - 1720px)/2))!important}}
+
+.slot{position:relative;flex:1;min-height:150px}
+.portrait{position:absolute;inset:0;background:var(--img);user-select:none;-webkit-user-select:none}
+.portrait .label{position:absolute;left:0;top:-32px;width:calc(100% - 24px);overflow:hidden}
+.label .name{overflow:hidden;text-overflow:ellipsis}
+.scene{position:absolute;inset:0;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:var(--figure);transition:transform .5s}
+.is-flipped .scene svg{transform:rotate(180deg)}
+.scene p{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:14px;line-height:1.3}
+.pick{position:absolute;inset:0;width:100%;border:1px solid var(--line);background:none;padding:0}
+.pick:hover,.is-selected .pick{border:2px solid var(--blue)}
+.h{position:absolute;width:12px;height:12px;padding:0;background:#fff;border:2px solid var(--line);touch-action:none}
+.is-selected .h{border-color:var(--blue)}
+.h::after{content:"";position:absolute;inset:-14px}
+.nw{left:-6px;top:-6px;cursor:nwse-resize}.ne{right:-6px;top:-6px;cursor:nesw-resize}
+.sw{left:-6px;bottom:-6px;cursor:nesw-resize}.se{right:-6px;bottom:-6px;cursor:nwse-resize}
+.dist{position:absolute;pointer-events:none;color:var(--pink);z-index:1}
+.dist span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pink);color:#fff;font-size:12px;line-height:18px;padding:0 5px;border-radius:3px}
+.dv{width:9px;border:solid var(--pink);border-width:1px 0}
+.dh{height:9px;border:solid var(--pink);border-width:0 1px}
+.dv::before,.dh::before{content:"";position:absolute;background:var(--pink)}
+.dv::before{left:4px;width:1px;top:0;bottom:0}.dh::before{top:4px;height:1px;left:0;right:0}
+
+
+.set li{border:1px solid var(--soft);border-radius:12px;background:var(--panel);box-shadow:var(--lift)}
+.variants{border:1px dashed var(--variant);border-radius:8px;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tabs button{min-height:56px;padding:4px 6px;border:2px solid transparent;border-radius:16px;background:none;font-size:clamp(16px,1.2vw,20px);font-weight:600;line-height:1.2}
+.tabs .secondary{border-color:var(--second-line);background:var(--second-bg);color:var(--second)}
+.tabs .tertiary{border-color:var(--quiet-line);background:var(--quiet);color:var(--text)}
+.tabs .plain{color:var(--text)}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.tabs svg{width:24px;height:24px}
+.tabs i{font-style:normal}
+.tabs span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs button{position:relative}
+.tabs button:hover::after,.tabs [aria-selected=true]::after{content:"";position:absolute;inset:-8px;border:2px solid var(--blue);pointer-events:none}
+.tabs [aria-selected=true]::before{content:"";position:absolute;inset:-11px;z-index:1;pointer-events:none;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M1 1h7v7H1z' fill='%23fff' stroke='%230d99ff' stroke-width='2'/%3E%3C/svg%3E");
+  background:var(--sq) 0 0,var(--sq) 100% 0,var(--sq) 0 100%,var(--sq) 100% 100%;background-size:9px 9px;background-repeat:no-repeat}
+.tabs button:focus-visible{outline:3px solid var(--text);outline-offset:9px}
+.link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:6 4;stroke-linecap:butt;z-index:1}
+.work{position:relative}
+.tabset{position:relative;flex:1;display:grid;min-height:0;padding:16px}
+.tabset::after{content:"";position:absolute;inset:0;border:2px solid var(--blue);pointer-events:none;z-index:3}
+.k{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);pointer-events:none;z-index:4}
+.sheet:has(.is-selected) .tabset::after{border:1px solid var(--line)}.sheet:has(.is-selected) .k{border-color:var(--line)}.sheet:has(.is-selected) .link{stroke:var(--line)}.sheet:has(.is-selected) .tabs ::after{border-color:var(--line)}.sheet:has(.is-selected) .tabs ::before{--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M1 1h7v7H1z' fill='%23fff' stroke='%23808080' stroke-width='2'/%3E%3C/svg%3E")}
+.case{--a:#cfe0ff;--b:#dcd3fb;--c:#ffe1d2;--tag:#f9f9fa;--tag-line:#cbcbce;--tag-text:#27262b;grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);min-height:0;overflow:hidden;border-radius:8px;box-shadow:var(--lift);background:#fff;color:#1f1f1f}
+#p-so24{--a:#ffd3e4;--b:#ddd2fb;--c:#c9e8f7}
+#p-video{--a:#e3d2fa;--b:#fbd9ea;--c:#d3f0e0}
+.info{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .4 .500 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(90% 80% at 100% 0,var(--b),#0000),radial-gradient(110% 90% at 100% 100%,var(--c) 15%,#0000),var(--a)}
+.shot{grid-area:1/1;min-width:0;min-height:0;display:grid;place-items:center;padding:24px 28px;container-type:size}
+.piece{display:block;filter:drop-shadow(0 0 1px #0006) drop-shadow(0 8px 18px #0003)}
+.piece img{display:block;width:min(100cqw,var(--w));height:auto}
+#p-presenter .piece{--w:203cqh}#p-video .piece{--w:164cqh}
+#p-presenter .piece img{clip-path:polygon(0 0,40.2% 0,40.2% 13%,100% 13%,100% 100%,3.8% 100%,3.8% 67.5%,0 67.5%)}
+#p-video .piece img{border-radius:8px}
+.piece.phones{display:flex;gap:calc(var(--w)*.04);--w:min(100cqw,176cqh)}.phones img{width:calc(var(--w)*.306);border-radius:calc(var(--w)*.022)}.phones img:nth-child(2){transform:translateY(-3%)}
+.info{grid-area:1/2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(12px,2.2vh,20px);padding:12px 28px}
+.tag{font:12px/15px "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--tag-line);border-radius:4px;background:var(--tag);color:var(--tag-text)}
+h3{font:italic 400 clamp(38px,2.8vw,56px)/1.05 "Instrument Serif",Georgia,serif}
+.gain{font-size:clamp(16px,1.15vw,21px);line-height:1.45}
+.gain strong{font-weight:700}
+.read{margin-top:clamp(4px,1.4vh,12px);min-height:48px;min-width:88px;padding:0 20px 0 24px;display:flex;align-items:center;gap:10px;border-radius:16px;background:var(--cta);color:#fff;text-decoration:none;font-size:19px;font-weight:700}
+.case:hover .read{background:var(--cta-hover)}
+.read::after{content:"";position:absolute;inset:0;z-index:2}
+.read:focus-visible{outline-color:#1f1f1f}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.set li{padding:12px}
+.set div{display:flex;align-items:center;gap:8px}
+.set svg{color:var(--i)}
+.set li:nth-child(1){--i:#0064ee}.set li:nth-child(2){--i:#0f7d58}.set li:nth-child(3){--i:#8a38f5}.set li:nth-child(4){--i:#d0391f}
+[data-theme=dark] .set li:nth-child(1){--i:#3dadff}[data-theme=dark] .set li:nth-child(2){--i:#4fd1a0}[data-theme=dark] .set li:nth-child(3){--i:#b98cff}[data-theme=dark] .set li:nth-child(4){--i:#ff8465}
+.set strong{font-size:clamp(20px,1.45vw,28px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.set p{font-size:13px;line-height:1.35;color:var(--muted);margin-top:6px}
+.wins .variants{padding:12px}
+
+@media (max-width:1399px){.set div{display:grid;gap:4px}.set li{padding:10px 12px}}
+@media (min-width:1200px) and (max-height:820px){.info{gap:10px;padding:8px 24px}h3{font-size:36px}.gain{font-size:16px;line-height:1.35}.read{margin-top:4px}}
+@media (max-width:1199px){
+  .set div{display:grid}
+  .face{align-items:flex-start}
+    .case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .shot{aspect-ratio:16/9.5;padding:24px}
+  .info{grid-area:2/1;gap:16px;padding:24px 24px 28px}
+  .slot{min-height:0;aspect-ratio:3/4}
+}
+@media (max-width:767px){
+  :root{--gap:48px}
+  body{padding-bottom:64px}
+  .bar{display:flex;align-items:center;height:64px;padding:0 8px 0 16px;background:var(--panel);border-bottom:1px solid var(--soft);font-weight:600}
+  .bar span{margin-right:auto;padding-right:170px}
+  .bar a,.bar button{position:absolute;top:10px;right:154px;display:grid;place-items:center;width:40px;height:44px;padding:0;border:0;background:none}
+  .bar a{right:114px}
+  .top{position:absolute;top:8px;right:8px;padding:2px;gap:0}
+  .prof{padding:0 2px}.prof span{display:none}
+  .tools-btn{padding:0 8px;font-size:15px}
+  .canvas{padding:20px 16px 80px}
+  .sheet{display:block}
+  h1{max-width:none}
+  .slot{aspect-ratio:auto;min-height:200px}
+  .variants,.tabset{padding:12px}
+  .tabs{gap:14px}
+  .tabs button{flex-direction:column;gap:4px;padding:8px 4px;font-size:14px}.tabs span{max-width:100%}
+  .set{grid-template-columns:repeat(2,minmax(0,1fr))}.set li{padding:16px}.set strong{font-size:24px}.set p{font-size:14px}.tabs button{min-height:64px}
+  .right{left:0;right:0;top:auto;bottom:64px;width:auto;max-height:52vh;border-width:1px 0 0;border-radius:16px 16px 0 0;z-index:8}
+}
+@media (max-width:479px){.tabs i{display:none}}
+@media (prefers-reduced-motion:reduce){.scene svg{transition:none}}
+</style>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="bar">
+  <span>René Capuzzo</span>
+  <button type="button" data-mail="renecapuzzo@gmail.com" aria-label="Copy email: renecapuzzo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></button>
+  <a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg></a>
+</header>
+
+<nav class="rail" aria-label="Main">
+  <ul>
+    <li><a href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Home</span></a></li>
+    <li><a href="#" data-note="The Work page is not ready yet. The projects are on Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg><span>Work</span></a></li>
+    <li><a href="#" data-note="The About page is not ready yet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>About</span></a></li>
+  </ul>
+  <ul>
+    <li><button class="theme" type="button" aria-label="Dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><span>Dark</span></button></li>
+    <li class="phone"><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+  <ul class="links">
+    <li><button type="button" data-mail="renecapuzzo@gmail.com" aria-label="Copy email: renecapuzzo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email</span></button></li>
+    <li><a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+</nav>
+
+<div class="top">
+  <button class="prof" type="button" aria-expanded="false" aria-controls="profiles" aria-label="Switch profile. Now: Product designer"><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
+  <button class="tools-btn" type="button" aria-expanded="false" aria-controls="tools">Design</button>
+  <div class="pop" id="profiles" hidden>
+    <div class="me"><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><span>René Capuzzo<small>Free</small></span></div>
+    <p>Switch profile</p>
+    <button type="button" aria-pressed="true">Product designer <span aria-hidden="true">✓</span></button>
+    <button type="button" disabled>Board game maker <span>later</span></button>
+  </div>
+</div>
+
+<main class="canvas" id="main" tabindex="-1">
+  <div class="sheet">
+    <h1>A <strong>product designer</strong> who asks <strong>too many questions</strong> until messy problems become <strong>simple products</strong>.</h1>
+
+    <section class="face" aria-label="Photo">
+      <div class="slot">
+        <div class="portrait">
+          <p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span class="name">René Capuzzo</span></p>
+          <div class="scene"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="42" r="19"/><path d="M12 120c2-34 16-50 38-50s36 16 38 50z"/></svg><p id="pose">René, normal photo</p></div>
+          <button class="pick" type="button" aria-pressed="false" aria-label="Photo of René. Select it to resize or flip it"></button>
+          <span class="h nw"></span><span class="h ne"></span><span class="h sw"></span><span class="h se"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="col">
+    <section class="btns" aria-labelledby="btns">
+      <h2 class="label" id="btns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg> case_studies_buttons</h2>
+      <div class="variants tabs" role="tablist" aria-labelledby="btns">
+        <button class="secondary" type="button" role="tab" id="t-presenter" aria-controls="p-presenter" aria-selected="true" aria-label="Presenter Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H5zM2 19.500h20"/></svg><span>Presenter<i> Mode</i></span></button>
+        <button class="tertiary" type="button" role="tab" id="t-so24" aria-controls="p-so24" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.800 16.200h.01M12 12h.01M16.200 7.800h.01" stroke-width="3.200"/></svg><span>So24</span></button>
+        <button class="plain" type="button" role="tab" id="t-video" aria-controls="p-video" aria-selected="false" tabindex="-1" aria-label="Video component"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg><span>Video<i> component</i></span></button>
+      </div>
+    </section>
+
+    <section class="work" aria-labelledby="cases">
+      <h2 class="label" id="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg> case_studies</h2>
+      <div class="tabset">
+        <article class="case" role="tabpanel" id="p-presenter" aria-labelledby="t-presenter">
+          <div class="info"><p class="tag">Web app feature</p><h3>Presenter Mode</h3><p class="gain">Used by <strong>70%+</strong> of active LessonUp teachers during class.</p><a class="read" href="presenter-mode.html" aria-label="Read Presenter Mode">Read<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+          <div class="shot"><div class="piece"><img src="img/presenter-cut.jpg" width="1230" height="604" alt="The lesson the class sees, with Teacher View in a smaller window on top"></div></div>
+        </article>
+        <article class="case" role="tabpanel" id="p-so24" aria-labelledby="t-so24" hidden>
+          <div class="info"><p class="tag">Dice game app</p><h3>So24</h3><p class="gain">Scoring errors dropped from several per match to the <strong>occasional one</strong>.</p><a class="read" href="so24.html" aria-label="Read So24">Read<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+          <div class="shot"><div class="piece phones"><img src="img/so24-winner.png" width="320" height="568" alt="So24 final score, with the winner"><img src="img/so24-start.png" width="320" height="568" alt="So24 start screen with three levels"><img src="img/so24-turn.png" width="320" height="568" alt="A turn in So24, with the timer at 29 seconds"></div></div>
+        </article>
+        <article class="case" role="tabpanel" id="p-video" aria-labelledby="t-video" hidden>
+          <div class="info"><p class="tag">Web app redesign</p><h3>Video component</h3><p class="gain"><strong>One</strong> video component instead of two, without breaking teachers' lessons.</p><a class="read" href="video-component.html" aria-label="Read Video component">Read<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+          <div class="shot"><div class="piece"><img src="img/video-full.jpg" width="1100" height="668" loading="lazy" alt="Lesson editor: a selected video on a slide, with handles to resize it and a Replace video button"></div></div>
+        </article>
+        <span class="k nw"></span><span class="k ne"></span><span class="k sw"></span><span class="k se"></span>
+      </div>
+    </section>
+
+    </div>
+
+    <svg class="link" aria-hidden="true"><path/></svg>
+
+    <section class="wins" aria-labelledby="wins">
+      <h2 class="label" id="wins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 15v4M8 20h8"/></svg> achievements</h2>
+      <ul class="set variants">
+        <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.5-4.500 3-6.500 6.500-6.500s6 2 6.500 6.500M16 5a3.500 3.500 0 010 6.500M18 14c2 .8 3.200 2.800 3.500 6"/></svg><strong>30,000+</strong></div><p>teachers interact with my designs every month</p></li>
+        <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg><strong>70%+</strong></div><p>of active teachers use Presenter Mode</p></li>
+        <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.800 16.200h.01M12 12h.01M16.200 7.800h.01" stroke-width="3.200"/></svg><strong>2</strong></div><p>published board games</p></li>
+        <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c6 1.500 12 1.500 18 0M5 10h14M8 6v14M16 6v14"/></svg><strong>N4</strong></div><p>in Japanese (JLPT exam)</p></li>
+      </ul>
+    </section>
+
+    <div class="view">
+      <div role="img" aria-label="Pixel art of a Japanese garden with a grey cat: bamboo, a stone lantern and Mount Fuji, seen next to a veranda with a wind chime and a pig-shaped incense burner">
+      <picture><source media="(max-width:767px),(min-width:1200px) and (max-width:1411px)" srcset="img/garden-day-narrow.png" width="274" height="64"><img class="day" src="img/garden-day.png" width="380" height="64" alt=""></picture>
+      <picture><source media="(max-width:767px),(min-width:1200px) and (max-width:1411px)" srcset="img/garden-dusk-narrow.png" width="274" height="64"><img class="dusk" src="img/garden-dusk.png" width="380" height="64" alt=""></picture>
+      <canvas width="380" height="64"></canvas></div>
+    </div>
+
+    <div class="dist dv" aria-hidden="true"><span></span></div>
+    <div class="dist dh" aria-hidden="true" hidden><span></span></div>
+  </div>
+</main>
+
+<aside class="right" id="tools" aria-label="Design panel">
+  <section class="photo-tools" aria-labelledby="lay">
+    <div class="fhead"><h2 id="lay">Layout</h2><button class="reset" id="reset-layout" type="button" aria-label="Reset layout" hidden>Reset</button></div>
+    <div class="size">
+      <label><abbr title="Width">W</abbr><input id="w" type="number" inputmode="numeric" aria-label="Width in pixels"></label>
+      <label><abbr title="Height">H</abbr><input id="hh" type="number" inputmode="numeric" aria-label="Height in pixels"></label>
+    </div>
+    <button class="flip" type="button" aria-pressed="false" aria-label="Flip" title="Flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12h2.500M8 12h2.500M13.500 12H16M19 12h2.500M6 8.500h12L6 3zM6 15.500h12L6 21z"/></svg></button>
+  </section>
+  <section class="photo-tools" aria-labelledby="ph">
+    <div class="fhead"><h2 id="ph">Image</h2><button class="reset" id="reset-image" type="button" aria-label="Reset image" hidden>Reset</button></div>
+    <div class="seg" role="radiogroup" aria-labelledby="ph">
+      <label><input type="radio" name="mode" value="René, sporty outfit" autocomplete="off">Fit</label>
+      <label><input type="radio" name="mode" value="René, full after eating" autocomplete="off">Fill</label>
+      <label><input type="radio" name="mode" value="René as a seed" autocomplete="off">Crop</label>
+      <label><input type="radio" name="mode" value="René as a board game tile" autocomplete="off">Tile</label>
+    </div>
+  </section>
+  <div class="motion"><h2>Motion</h2><label for="garden">Animate the garden<input id="garden" type="checkbox" checked autocomplete="off"></label></div>
+  <div class="export"><h2>Export</h2><a class="btn" href="#" data-note="The CV is not here yet">Download CV (PDF)</a></div>
+  <button class="close" type="button">Close</button>
+</aside>
+<div class="toolbar" role="group" aria-label="Tools">
+  <button class="move" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 6-6 2.500L10.500 19z"/></svg><span>Move</span></button>
+  <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
+</div>
+<p class="note" role="status"></p>
+<script src="shared.js"></script>
+<script src="garden.js"></script>
+
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+const prof=$('.prof'), pop=$('.pop'), panel=$('.right'), btn=$('.tools-btn');
+function profiles(o){pop.hidden=!o;prof.setAttribute('aria-expanded',o)}
+prof.onclick=()=>profiles(pop.hidden);
+pop.querySelector('button').onclick=()=>{profiles(false);prof.focus()};
+function tools(o){panel.classList.toggle('is-open',o);btn.setAttribute('aria-expanded',o)}
+btn.onclick=()=>{const o=!panel.classList.contains('is-open');if(pic.classList.contains('is-selected'))select(false);tools(o)};
+$('.close').onclick=()=>{const s=pic.classList.contains('is-selected');if(s)select(false);tools(false);(s?pick:btn).focus({preventScroll:true})};
+
+const slot=$('.slot'), pic=$('.portrait'), pick=$('.pick'), resetLayout=$('#reset-layout'), resetImage=$('#reset-image'), flip=$('.flip'), W=$('#w'), H=$('#hh'), MIN=110;
+let mode='';
+const zero=()=>({l:0,t:0,r:0,b:0});let box=zero();
+const dv=$('.dv'), dh=$('.dh');
+function draw(){
+  pic.style.inset=`${box.t}px ${box.r}px ${box.b}px ${box.l}px`;
+  const o=$('.sheet').getBoundingClientRect(), p=pic.getBoundingClientRect(), h=$('h1').getBoundingClientRect(), c=$('.tabset').getBoundingClientRect();
+  if(document.activeElement!==W)W.value=Math.round(p.width);
+  if(document.activeElement!==H)H.value=Math.round(p.height);
+  const v=p.top-h.bottom, x=c.left-p.right;
+  dv.style.cssText=`left:${p.right-o.left-12}px;top:${h.bottom-o.top}px;height:${v}px`;dv.firstChild.textContent=Math.round(v);
+  dh.style.cssText=`left:${p.right-o.left}px;top:${p.top+p.height*.35-o.top-4}px;width:${Math.max(0,x)}px`;dh.firstChild.textContent=Math.round(x);
+  link();
+  dh.hidden=x<1||!(pic.classList.contains('is-selected')||box.l||box.r);
+  resetLayout.hidden=!(box.l||box.r||box.t||box.b||pic.classList.contains('is-flipped'));resetImage.hidden=!mode;
+}
+function link(){
+  const o=$('.sheet').getBoundingClientRect(), r=e=>$(e).getBoundingClientRect(), b=r('[role=tab][aria-selected=true]'), c=r('.tabset');
+  const x=b.left+b.width/2-o.left, y=b.bottom-o.top+7, X=c.left+c.width/2-o.left, Y=c.top-o.top, m=(r('.tabs').bottom+r('.work .label').top)/2-o.top, k=Math.min(8,Math.abs(X-x)/2)*Math.sign(X-x);
+  $('.link path').setAttribute('d',Math.abs(X-x)<2?`M${X} ${y}V${Y}`:`M${x} ${y}V${m-8}Q${x} ${m} ${x+k} ${m}H${X-k}Q${X} ${m} ${X} ${m+8}V${Y}`);
+}
+function select(o){
+  pic.classList.toggle('is-selected',o);pick.setAttribute('aria-pressed',o);
+  panel.classList.toggle('is-photo',o);
+  tools(o);if(o&&innerWidth<768)scrollTo({top:pic.getBoundingClientRect().top+scrollY-48,behavior:calm.matches?'auto':'smooth'});
+  draw();
+}
+pick.onclick=()=>select(true);
+function size(s,v){const across=s==='l'||s==='r', other={l:'r',r:'l',t:'b',b:'t'}[s];box[s]=Math.min(Math.max(0,v),(across?slot.clientWidth:slot.clientHeight)-box[other]-MIN)}
+all('.h').forEach(h=>{
+  const x=h.matches('.nw,.sw')?'l':'r', y=h.matches('.nw,.ne')?'t':'b';
+  h.onpointerdown=e=>{
+    e.preventDefault();h.setPointerCapture(e.pointerId);if(!pic.classList.contains('is-selected'))select(true);
+    const s={...box},X=e.clientX,Y=e.clientY;
+    h.onpointermove=m=>{size(x,s[x]+(m.clientX-X)*(x==='l'?1:-1));size(y,s[y]+(m.clientY-Y)*(y==='t'?1:-1));draw()};
+    h.onpointerup=h.onpointercancel=()=>h.onpointermove=null};
+});
+W.onchange=()=>{size('r',slot.clientWidth-box.l-W.value);draw();W.value=pic.offsetWidth};
+H.onchange=()=>{size('b',slot.clientHeight-box.t-H.value);draw();H.value=pic.offsetHeight};
+
+const pose=$('#pose'), normal=pose.textContent, modes=all('[name=mode]');
+function sit(m){mode=m;modes.forEach(r=>r.checked=r.value===m);pose.textContent=m||normal;draw()}
+modes.forEach(r=>r.onchange=()=>sit(r.value));
+function turn(o){pic.classList.toggle('is-flipped',o);flip.setAttribute('aria-pressed',o);draw()}
+flip.onclick=()=>turn(!pic.classList.contains('is-flipped'));
+resetLayout.onclick=()=>{box=zero();turn(false);flip.focus()};
+resetImage.onclick=()=>{sit('');modes[0].focus()};
+
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.top'))profiles(false);
+  if(!e.target.closest('.portrait,.right,.top')&&pic.classList.contains('is-selected'))select(false);
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(!pop.hidden){profiles(false);prof.focus()}
+  else if(pic.classList.contains('is-selected')){select(false);pick.focus()}
+  else if(panel.classList.contains('is-open')){tools(false);btn.focus()}});
+
+const tabs=all('[role=tab]');
+function show(t){const was=tabs.find(x=>x.getAttribute('aria-selected')==='true');
+  if(was!==t)tabs.forEach(x=>x.className=x===t?'secondary':x===was?'tertiary':'plain');
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});draw()}
+tabs.forEach((t,i)=>{t.onclick=()=>show(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()}}});
+
+let last=innerWidth;
+new ResizeObserver(()=>{if(innerWidth!==last){last=innerWidth;box=zero()}draw()}).observe($('.sheet'));
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
