@@ -23,15 +23,15 @@ theme(document.documentElement.dataset.theme||'light');
   function close(){form?.remove();pin?.remove();form=pin=null}
   function target(x,y){
     const el=document.elementsFromPoint(x,y).find(e=>!e.closest('.catch,.pin,.composer'))||document.body;
-    const s=el.closest('section,article,nav,header,aside')||el, r=s.getBoundingClientRect(), h=s.getAttribute('aria-label')||s.querySelector('h1,h2,h3')?.textContent||s.id||s.tagName;
-    return {page:location.pathname,section:h.trim(),x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
+    const s=el.closest('[data-name],.cover,section,article,nav,header,aside')||el, r=s.getBoundingClientRect(), h=s.matches('.cover')?'Cover':s.dataset.name||s.getAttribute('aria-label')||s.querySelector('h1,h2,h3')?.textContent||s.id||'Page';
+    return {page:location.pathname,section:h.trim(),on:(el.getAttribute('alt')||el.getAttribute('aria-label')||el.textContent).trim().replace(/\s+/g,' ').slice(0,80)||'Not on text',x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
   }
   function write(x,y){
     note.textContent='';place=target(x,y);at=[x+scrollX,y+scrollY];
     if(!form){
       pin=document.createElement('div');pin.className='pin';
       form=document.createElement('form');form.className='composer';form.setAttribute('role','dialog');form.setAttribute('aria-label','Leave feedback');
-      form.innerHTML='<label>Your feedback<textarea name="text" required maxlength="1000"></textarea></label><label>Name (optional)<input name="name" autocomplete="name" maxlength="80"></label><div><button type="button">Cancel</button><button class="send">Send</button></div>';
+      form.innerHTML='<label>Your feedback<textarea name="text" required maxlength="1000"></textarea></label><label>Name (optional)<input name="name" autocomplete="name" maxlength="80"></label><input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><small>René gets this by email through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms<span class="sr"> (privacy policy, new tab)</span></a>, which also stores your IP address.</small><p class="bad" role="alert"></p><div><button type="button">Cancel</button><button class="send">Send</button></div>';
       form.querySelector('button').onclick=()=>{mode(false);btn.focus()};
       form.onsubmit=e=>{e.preventDefault();send({...place,text:form.text.value.trim(),name:form.elements.name.value.trim()})};
       document.body.append(pin,form);
@@ -43,10 +43,30 @@ theme(document.documentElement.dataset.theme||'light');
     form.style.top=scrollY+clamp(right||left?y-28:y+12+h<=innerHeight-foot?y+12:y-h-40,innerHeight-h-foot)+'px';
     form.text.focus({preventScroll:true});
   }
-  function send(comment){
-    if(!comment.text){form.text.focus();return}
-    console.info('Comment, not sent:',comment);
-    pin=null;mode(false);btn.focus();const lost=()=>say('Comments are not connected yet, so this one was not sent. Please message René directly.');try{navigator.clipboard.writeText(comment.text+' ('+document.title+', '+comment.section+')').then(()=>say('Comments are not connected yet. Yours is copied: paste it in a message to René.'),lost)}catch{lost()};
+  const KEY='99253eec-05ab-402e-ae61-341fb3ae87ce';
+  async function send(comment){
+    const f=form, b=f.querySelector('.send'), bad=f.querySelector('.bad');
+    if(!comment.text){f.text.focus();return}
+    if(b.getAttribute('aria-disabled')==='true')return;
+    b.setAttribute('aria-disabled','true');b.textContent='Sending…';bad.textContent='';
+    const stop=new AbortController(), late=setTimeout(()=>stop.abort(),15000);
+    let ok=false;
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+        access_key:KEY,subject:`Portfolio comment: ${document.title.split(' – ')[0]}, ${comment.section}`,from_name:'Portfolio feedback',
+        message:comment.text,name:comment.name||'No name',page:location.origin+comment.page,section:comment.section,clicked:comment.on,
+        position:`${comment.x}% from the left, ${comment.y}% from the top of the section`,screen:comment.screen,botcheck:f.elements.botcheck.checked})});
+      ok=r.ok&&(await r.json()).success===true;
+    }catch{}
+    clearTimeout(late);
+    if(ok){
+      if(form===f){pin=null;mode(false);btn.focus()}
+      say('Thank you! Your comment was sent to René.');
+    }else{
+      b.removeAttribute('aria-disabled');b.textContent='Send';
+      const m='Not sent. Your text is still here: try again, or write to renecapuzzo@gmail.com.';
+      if(form===f)bad.textContent=m;else say('Your comment was not sent. You can write to renecapuzzo@gmail.com.');
+    }
   }
   btns.forEach(b=>b.onclick=e=>{
     btn=b;

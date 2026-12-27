@@ -47,6 +47,11 @@
 .composer label{display:grid;gap:4px}
 .composer textarea,.composer input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit;font-size:16px}
 .composer textarea{height:88px;resize:vertical}
+.composer small{font-size:12px;line-height:1.45;color:var(--muted)}
+.composer .trap{display:none}
+.composer .bad{margin:0;line-height:1.4;font-weight:600;color:#b3261e}[data-theme=dark] .composer .bad{color:#ffb4ab}
+.composer .bad:empty{display:none}
+.composer [aria-disabled=true]{opacity:.7;cursor:progress}
 .composer div{display:flex;justify-content:flex-end;gap:8px}
 .composer button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit}
 .composer .send{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}
