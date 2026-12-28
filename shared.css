@@ -20,7 +20,10 @@
 .toolbar hr{width:1px;height:32px;margin:0 4px;border:0;background:var(--ui-line)}
 .toolbar span{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:6px;background:#2c2c2c;color:#f5f5f5;font-size:13px;line-height:20px;white-space:nowrap;opacity:0;pointer-events:none}
 .toolbar :hover>span,.toolbar :focus-visible>span{opacity:1}
-.index~.toolbar{left:calc(var(--rail) + 8px);transform:none}
+.toolbar{opacity:var(--bar,1);transition:opacity .2s}
+.index~.toolbar{left:50%;--bar:.5}
+.toolbar:is(:hover,:focus-within,:has(.say-it[aria-pressed=true])){opacity:1}
+@media (prefers-reduced-motion:reduce){.toolbar{transition:none}}
 @media (max-width:1199px){.toolbar{display:none}}
 @media (min-width:1200px){.rail .say{display:none}}
 .rail .say [aria-pressed=true]>svg{background:var(--fill);color:#fff}
@@ -42,6 +45,15 @@
 .layers{padding:6px;border-color:#dcdcdc}
 [data-theme=dark] .layers{border-color:#4d4d4d}
 .layers a{border-radius:var(--btn)}
+
+@media (min-width:1440px){
+  :root{--case-w:min(672px + (100vw - 1440px)*.45,960px)}
+    body:has(.index) .col{max-width:var(--case-w)}
+  body:has(.index) .col h1{font-size:min(48px + (100vw - 1440px)*.02,60px)}
+  :where(.part>p,.part>div>p,.txt>p,.stack p,.list li,.bubble):not(.hint,.cap,.origin){max-width:680px}
+  body:has(.index) .origin{padding-right:max(20px,100% - 734px)}
+  body:has(.index)::before{background:radial-gradient(calc(var(--case-w)/2 + 224px) 200vh at 50% 50%,var(--bg) 66%,transparent)}
+}
 
 .sr:not(:focus){width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 

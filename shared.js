@@ -67,8 +67,10 @@ function clickAway(closer){
   function target(x,y){
     const under=document.elementsFromPoint(x,y).filter(e=>!e.closest('.catch,.pin,.composer')), inside=e=>{const r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
     const hit=under.find(inside)||under[0]||document.body, el=hit.closest('svg')||hit;
-    const s=el.closest('[data-name],.cover,section,article,nav,header,aside')||el, r=s.getBoundingClientRect(), h=s.matches('.cover')?'Cover':s.dataset.name||s.getAttribute('aria-label')||s.querySelector('h1,h2,h3')?.textContent||s.id||'Page';
-    return {page:location.pathname,link:pinLink(el,x,y),section:h.trim(),on:(el.getAttribute('alt')||el.getAttribute('aria-label')||el.textContent).trim().replace(/\s+/g,' ').slice(0,80)||'Not on text',x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
+    const empty=!hit.closest('svg,img,video,canvas,figure,a,button,input,label,[data-name],.cover,nav')&&![...hit.childNodes].some(n=>n.nodeType===3&&n.data.trim());
+    const above=empty&&all('main h1,main h2,main h3').filter(t=>t.offsetHeight&&t.getBoundingClientRect().top<=y).pop();
+    const s=empty?above||document.body:el.closest('[data-name],.cover,section,article,nav,header,aside')||el, r=(empty?document.documentElement:s).getBoundingClientRect(), h=empty?above?.textContent||'Top of the page':s.matches('.cover')?'Cover':s.dataset.name||s.getAttribute('aria-label')||s.querySelector('h1,h2,h3')?.textContent||s.id||'Page';
+    return {page:location.pathname,link:pinLink(el,x,y),section:h.trim().replace(/\s+/g,' ').slice(0,60),of:empty?'page':'section',on:empty?'Empty space':(el.getAttribute('alt')||el.getAttribute('aria-label')||el.textContent).trim().replace(/\s+/g,' ').slice(0,80)||'Not on text',x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
   }
   function pinLink(el,x,y){
     const r=el.getBoundingClientRect(), d=document.documentElement, pc=(v,all)=>all?Math.round(v/all*1000)/10:0, way=[];
@@ -101,13 +103,16 @@ function clickAway(closer){
     if(b.getAttribute('aria-disabled')==='true')return;
     b.setAttribute('aria-disabled','true');b.textContent='Sending…';bad.textContent='';
     const stop=new AbortController(), late=setTimeout(()=>stop.abort(),15000);
-    let ok=false;
-    try{
+    let ok=false, code='';
+    const post=async more=>{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
-        access_key:KEY,subject:`Portfolio comment: ${document.title.split(' – ')[0]}, ${comment.section}`,from_name:'Portfolio feedback',
-        message:comment.text,name:comment.name||'No name',see_the_pin:comment.link,page:location.origin+comment.page,section:comment.section,clicked:comment.on,
-        position:`${comment.x}% from the left, ${comment.y}% from the top of the section`,screen:comment.screen,botcheck:f.elements.botcheck.checked})});
-      ok=r.ok&&(await r.json()).success===true;
+        access_key:KEY,from_name:'Portfolio feedback',message:comment.text,name:comment.name||'No name',botcheck:f.elements.botcheck.checked,...more})});
+      code=r.status;return r.ok&&(await r.json()).success===true;
+    };
+    const title=document.title.split(' – ')[0], position=`${comment.x}% from the left, ${comment.y}% from the top of the ${comment.of}`;
+    try{
+      ok=await post({subject:`Portfolio comment: ${title}, ${comment.section.slice(0,40)}`,see_the_pin:comment.link,page:location.origin+comment.page,section:comment.section,clicked:comment.on,position,screen:comment.screen});
+      if(!ok&&code>=400&&code<500&&code!==429)ok=await post({subject:'Portfolio comment: '+title,position});
     }catch{}
     clearTimeout(late);
     if(ok){
@@ -115,7 +120,7 @@ function clickAway(closer){
       say('Thank you! Your comment was sent to René.');
     }else{
       b.removeAttribute('aria-disabled');b.textContent='Send';
-      const m='Not sent. Your text is still here: try again, or write to renecapuzzo@gmail.com.';
+      const m='Not sent'+(code?` (error ${code})`:'')+'. Your text is still here: try again, or write to renecapuzzo@gmail.com.';
       if(form===f)bad.textContent=m;else say('Your comment was not sent. You can write to renecapuzzo@gmail.com.');
     }
   }

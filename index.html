@@ -20,8 +20,8 @@
 @property --sh{syntax:"<length>";inherits:true;initial-value:0px}
 @property --mx{syntax:"<length>";inherits:true;initial-value:0px}
 @property --my{syntax:"<length>";inherits:true;initial-value:0px}
-:root{--bg:#f7f7f7;--panel:#fff;--img:#d6d6d6;--figure:#c2c2c2;--line:#767676;--soft:#d0d0d0;--track:#ececec;--text:#1f1f1f;--muted:#555;--blue:#0d99ff;--second:#b93a08;--second-bg:#ffedd6;--second-line:#fbbd7c;--quiet:#fff;--quiet-line:#dcdcdc;--pink:#cf1f66;--view:570px;--gap:calc(clamp(36px,5.5vh,50px) + var(--e));--variant:#8a38f5;--tag:#f9f9fa;--tag-line:#cbcbce;--tag-text:#27262b;--on:#0064ee;--on-bg:#e5f4ff;--off:#a3a3a3;--lift:0 1px 2px #0000001a,0 6px 16px #00000014;color-scheme:light}
-[data-theme=dark]{--bg:#1c1c1c;--panel:#2a2a2a;--img:#444;--figure:#5a5a5a;--line:#9a9a9a;--soft:#4d4d4d;--track:#1c1c1c;--text:#f2f2f2;--muted:#c0c0c0;--blue:#0d99ff;--second:#fdba74;--second-bg:#7d2e12;--second-line:#c2410c;--quiet:#383c41;--quiet-line:#383c41;--variant:#b07cff;--tag:#2b2b2d;--tag-line:#58585c;--tag-text:#f2f2f2;--on:#3dadff;--on-bg:#17374f;--off:#757575;color-scheme:dark}
+:root{--bg:#f7f7f7;--panel:#fff;--img:#d6d6d6;--figure:#c2c2c2;--line:#767676;--soft:#d0d0d0;--track:#ececec;--text:#1f1f1f;--muted:#555;--blue:#0d99ff;--second:#b93a08;--second-bg:#ffedd6;--second-line:#fbbd7c;--quiet:#fff;--quiet-line:#dcdcdc;--pink:#cf1f66;--view:570px;--gap:calc(clamp(36px,5.5vh,50px) + var(--e));--variant:#8a38f5;--tag:#f9f9fa;--tag-line:#cbcbce;--tag-text:#27262b;--on:#0064ee;--result:#08f;--on-bg:#e5f4ff;--off:#a3a3a3;--lift:0 1px 2px #0000001a,0 6px 16px #00000014;color-scheme:light}
+[data-theme=dark]{--bg:#1c1c1c;--panel:#2a2a2a;--img:#444;--figure:#5a5a5a;--line:#9a9a9a;--soft:#4d4d4d;--track:#1c1c1c;--text:#f2f2f2;--muted:#c0c0c0;--blue:#0d99ff;--second:#fdba74;--second-bg:#7d2e12;--second-line:#c2410c;--quiet:#383c41;--quiet-line:#383c41;--variant:#b07cff;--tag:#2b2b2d;--tag-line:#58585c;--tag-text:#f2f2f2;--on:#3dadff;--result:#3dadff;--on-bg:#17374f;--off:#757575;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
@@ -81,8 +81,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 
 .canvas{overflow-x:clip;margin-left:var(--rail);padding:24px 24px 104px}
 .sheet{position:relative;width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,25fr) minmax(0,75fr);column-gap:clamp(48px,5.5vw,79px)}
-h1{grid-column:1/-1;justify-self:start;max-width:min(22.4em,calc(100% - 232px));border:1px solid var(--soft);padding:8px 16px;font-size:clamp(28px,min(2.9vw,5.4vh),42px);font-weight:400;line-height:1.2;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
+h1{grid-column:1/-1;justify-self:start;max-width:min(calc(12em + 190px),calc(100% - 232px));border:1px solid var(--soft);padding:8px 16px;font-size:clamp(28px,min(2.9vw,5.4vh),42px);font-weight:400;line-height:1.2;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
 h1 strong{color:var(--text)}
+h1 .ask{color:var(--cta)}[data-theme=dark] h1 .ask{color:var(--second)}h1 .result{color:var(--result)}
+@media (min-width:1280px){h1{max-width:min(calc(20em + 190px),calc(100% - 232px))}}
+@media (min-width:1280px) and (max-width:1439px){h1{font-size:clamp(28px,min(2.75vw,5.4vh),42px)}}
 h1 .job{font:italic 400 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
 .label{display:flex;align-items:center;gap:6px;height:24px;font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
 .label svg{width:16px;height:16px}
@@ -282,7 +285,7 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
 
 <main class="canvas" id="main" tabindex="-1">
   <div class="sheet">
-    <h1>A <strong class="job">product designer</strong> who asks <strong>too many questions</strong> until messy problems become <strong>simple products</strong>.</h1>
+    <h1>A <strong class="job">product designer</strong> who doesn’t stop at <strong class="ask">the brief</strong>, but keeps asking until messy problems become <strong class="result">simple products</strong>.</h1>
 
     <section class="face" aria-label="Photo">
       <div class="slot">
