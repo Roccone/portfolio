@@ -1,5 +1,5 @@
 (()=>{
-const view=document.querySelector('.view'), canvas=view.querySelector('canvas'), toggle=document.querySelector('#garden'), ctx=canvas.getContext('2d');
+const view=document.querySelector('.view'), canvas=view.querySelector('canvas'), toggle=view.querySelector('.play'), ctx=canvas.getContext('2d');
 const root=document.documentElement, calm=matchMedia('(prefers-reduced-motion:reduce)');
 const narrow=matchMedia('(max-width:767px),(min-width:1200px) and (max-width:1411px)');   // the same as in <picture>
 const night=()=>root.dataset.theme==='dark';
@@ -46,7 +46,7 @@ const BODY=['hk....................', 'khk..............k..k.', 'kskk...........
 const STAND=['....kkk......kkk......', '....kkk......kkk......', '....kkkk.....kkkk.....'];
 const LEGS=[['...kkk.kk....kk.kkk...', '...kk...kk..kk...kk...', '..kk....kk.kk....kk...'],STAND,['....kkkk.....kkkk.....', '....kk.kk....kk.kk....', '....kkk.k....kkk.k....'],STAND];
 const LEAP=['.kkkk...........kkkkk.', 'kkk.................kk'], CROUCH=['...kkkkk.....kkkkkk...'];
-const coat=[{k:'#848995',h:'#aab0ba',s:'#626773',e:'#f0d048',z:'#3f434d'},{k:'#272c3f',h:'#30364c',s:'#1f2334',e:'#ffe14a',z:'#1f2334'}];
+const coat=[{k:'#f3e3c3',h:'#fffaf0',s:'#b9793f',e:'#f0d048',z:'#2a1c14'},{k:'#272c3f',h:'#30364c',s:'#1f2334',e:'#ffe14a',z:'#1f2334'}];
 
 const BED=204, UP=224, FLOOR=250, HOME=312;             // sleeps, jumps from, lands on the veranda, is inside
 const DOOR=296, PANEL=13;
@@ -75,7 +75,7 @@ const Z=[['zzzz','..z.','.z..','zzzz'],['zzzzz','...z.','..z..','.z...','zzzzz']
 function snore(t){
   for(let n=0;n<3;n++){
     const u=((t+3+n*2)%6)/6, z=Z[Math.min(2,Math.floor(u*3))];
-    rows(BED+1-u*5+Math.sin(u*9)*1.2,45-u*20-z.length,z,{z:`rgba(255,255,255,${(Math.ceil(Math.min(1,u*8,(1-u)*3)*5)/5).toFixed(1)})`});
+    rows(BED+1-u*5+Math.sin(u*9)*1.2,45-u*20-z.length,z,{z:`rgba(20,20,20,${(Math.ceil(Math.min(1,u*8,(1-u)*3)*5)/5).toFixed(1)})`});
   }
 }
 function drawCat(t,dark){
@@ -109,9 +109,9 @@ function tick(now){
   frame=requestAnimationFrame(tick);
 }
 const run=()=>{if(!frame&&!paused&&seen){last=performance.now();frame=requestAnimationFrame(tick)}};
-function label(){toggle.checked=!paused}
+function label(){toggle.classList.toggle('is-paused',paused);toggle.setAttribute('aria-label',(paused?'Play':'Pause')+' animation')}
 function size(){left=narrow.matches?42:-64;canvas.width=316-left;canvas.height=64;draw(time)}
-toggle.onchange=()=>{paused=!toggle.checked;draw(time);run()};
+toggle.onclick=()=>{paused=!paused;label();draw(time);run()};
 calm.addEventListener('change',()=>{paused=calm.matches;label();draw(time);run()});
 narrow.addEventListener('change',size);
 new MutationObserver(()=>draw(time)).observe(root,{attributes:true,attributeFilter:['data-theme']});

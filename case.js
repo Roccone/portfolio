@@ -15,7 +15,10 @@ index.onclick=e=>{
 };
 links.forEach(a=>a.addEventListener('click',e=>{if(e.detail&&Date.now()-since<400)e.preventDefault();else open(false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&list.classList.contains('is-open')){open(false);index.focus()}});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.right,.index'))open(false)});
+clickAway(e=>{
+  if(!list.classList.contains('is-open')||e.target.closest('.right,.index'))return false;
+  open(false);return e.pointerType!=='mouse';
+});
 
 let last=scrollY, down=false;
 function direction(){

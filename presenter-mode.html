@@ -28,7 +28,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 
 
 .layers{background:var(--panel);border:1px solid var(--soft);border-radius:12px;padding:8px}
-.layers a{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:400;letter-spacing:.04em;white-space:nowrap;color:var(--muted);text-decoration:none;transition:margin-left .2s}
+.layers a{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border-radius:var(--btn);font-size:12px;font-weight:400;letter-spacing:.04em;white-space:nowrap;color:var(--muted);text-decoration:none;transition:margin-left .2s}
 .layers a svg{width:14px;height:14px}
 .layers a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .layers a[aria-current]{color:var(--blue);font-weight:500}
@@ -134,7 +134,7 @@ header+.part{padding-top:64px}
 .beam.is-in:not(.is-paused,.is-held) i{animation:beam 6s ease-in-out infinite}
 .beam.is-held i{opacity:.45}
 @keyframes beam{0%,56%,100%{opacity:0}67%,89%{opacity:.45}}
-.pause{display:flex;align-items:center;gap:6px;min-height:32px;margin:calc(var(--part) - 7px) -8px calc(var(--info) - 7px) auto;padding:0 8px;font:12px/18px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:6px;cursor:pointer}
+.pause{display:flex;align-items:center;gap:6px;min-height:32px;margin:calc(var(--part) - 7px) -8px calc(var(--info) - 7px) auto;padding:0 8px;font:12px/18px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:var(--btn);cursor:pointer}
 .pause:hover{color:var(--text)}.pause svg{width:14px;height:14px}
 .look-img{position:relative;isolation:isolate}.col .look img{margin:0}
 .look i{position:absolute;pointer-events:none}
@@ -146,7 +146,7 @@ header+.part{padding-top:64px}
 .spot.is-big::after{content:"";position:absolute;inset:-5px;--b:linear-gradient(var(--active),var(--active));--f:linear-gradient(#fff,#fff);background:var(--f) 1.5px 1.5px/6px 6px,var(--f) calc(100% - 1.5px) 1.5px/6px 6px,var(--f) 1.5px calc(100% - 1.5px)/6px 6px,var(--f) calc(100% - 1.5px) calc(100% - 1.5px)/6px 6px,var(--b) 0 0/9px 9px,var(--b) 100% 0/9px 9px,var(--b) 0 100%/9px 9px,var(--b) 100% 100%/9px 9px;background-repeat:no-repeat}
 .col .steps .hint{margin:var(--part) 0 var(--info);text-align:right;font:12px/18px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .look-cards{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.look-cards button{display:grid;align-content:start;gap:4px;padding:14px;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--soft);border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.look-cards button{display:grid;align-content:start;gap:4px;padding:14px;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--soft);border-radius:var(--btn);cursor:pointer;transition:border-color .2s,background .2s}
 .look-cards b{font-size:16px;font-weight:600;line-height:1.4}.look-cards span{font-size:14px;line-height:1.45;color:var(--muted)}
 .look-cards button.is-on{border-color:var(--active)}
 .look-cards [aria-pressed=true]{border-color:var(--active);box-shadow:inset 0 0 0 1px var(--active);background:var(--tint)}
@@ -403,7 +403,7 @@ header+.part{padding-top:64px}
   <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
 </div>
 <script src="shared.js"></script>
-<script src="case.js?4"></script>
+<script src="case.js?5"></script>
 <script>
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-in',e.isIntersecting)),{threshold:.5});
 all('.beam').forEach(b=>{

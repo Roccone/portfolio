@@ -8,6 +8,12 @@ function theme(v){document.documentElement.dataset.theme=v;const n=v==='dark'?'L
 $('.theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(v);try{localStorage.setItem('theme',v)}catch{}};
 theme(document.documentElement.dataset.theme||'light');
 
+function clickAway(closer){
+  let eat=false;
+  document.addEventListener('pointerdown',e=>{eat=closer(e);if(eat)e.stopPropagation()},true);
+  document.addEventListener('click',e=>{if(eat&&e.detail){e.preventDefault();e.stopPropagation()}eat=false},true);
+}
+
 (()=>{
   if(getComputedStyle(document.documentElement).getPropertyValue('--menu-feedback')){
     const li=document.createElement('li');li.className='say';
@@ -22,16 +28,24 @@ theme(document.documentElement.dataset.theme||'light');
   }
   function close(){form?.remove();pin?.remove();form=pin=null}
   function target(x,y){
-    const el=document.elementsFromPoint(x,y).find(e=>!e.closest('.catch,.pin,.composer'))||document.body;
+    const under=document.elementsFromPoint(x,y).filter(e=>!e.closest('.catch,.pin,.composer')), inside=e=>{const r=e.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+    const hit=under.find(inside)||under[0]||document.body, el=hit.closest('svg')||hit;
     const s=el.closest('[data-name],.cover,section,article,nav,header,aside')||el, r=s.getBoundingClientRect(), h=s.matches('.cover')?'Cover':s.dataset.name||s.getAttribute('aria-label')||s.querySelector('h1,h2,h3')?.textContent||s.id||'Page';
-    return {page:location.pathname,section:h.trim(),on:(el.getAttribute('alt')||el.getAttribute('aria-label')||el.textContent).trim().replace(/\s+/g,' ').slice(0,80)||'Not on text',x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
+    return {page:location.pathname,link:pinLink(el,x,y),section:h.trim(),on:(el.getAttribute('alt')||el.getAttribute('aria-label')||el.textContent).trim().replace(/\s+/g,' ').slice(0,80)||'Not on text',x:Math.round((x-r.left)/r.width*100),y:Math.round((y-r.top)/r.height*100),screen:innerWidth+'x'+innerHeight};
+  }
+  function pinLink(el,x,y){
+    const r=el.getBoundingClientRect(), d=document.documentElement, pc=(v,all)=>all?Math.round(v/all*1000)/10:0, way=[];
+    let n=el;while(n!==document.body&&n.parentElement&&!n.id){way.unshift([...n.parentElement.children].indexOf(n));n=n.parentElement}
+    const q=new URLSearchParams({pin:[n===document.body?'':n.id,...way].join('.'),x:pc(x-r.left,r.width),y:pc(y-r.top,r.height),px:pc(x+scrollX,d.scrollWidth),py:pc(y+scrollY,d.scrollHeight),
+      theme:d.dataset.theme,open:all('[role=tab][aria-selected=true]').map(t=>t.id).join('.'),screen:innerWidth+'x'+innerHeight});
+    return location.origin+location.pathname+'#'+q;
   }
   function write(x,y){
     note.textContent='';place=target(x,y);at=[x+scrollX,y+scrollY];
     if(!form){
       pin=document.createElement('div');pin.className='pin';
       form=document.createElement('form');form.className='composer';form.setAttribute('role','dialog');form.setAttribute('aria-label','Leave feedback');
-      form.innerHTML='<label>Your feedback<textarea name="text" required maxlength="1000"></textarea></label><label>Name (optional)<input name="name" autocomplete="name" maxlength="80"></label><input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><small>René gets this by email through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms<span class="sr"> (privacy policy, new tab)</span></a>, which also stores your IP address.</small><p class="bad" role="alert"></p><div><button type="button">Cancel</button><button class="send">Send</button></div>';
+      form.innerHTML='<label>Your feedback<textarea name="text" required maxlength="1000"></textarea></label><label>Name (optional)<input name="name" autocomplete="name" maxlength="80"></label><input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><small>René gets this by email through Web3Forms, which also stores your IP address.</small><small><a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms privacy (opens a new tab)</a></small><p class="bad" role="alert"></p><div><button type="button">Cancel</button><button class="send">Send</button></div>';
       form.querySelector('button').onclick=()=>{mode(false);btn.focus()};
       form.onsubmit=e=>{e.preventDefault();send({...place,text:form.text.value.trim(),name:form.elements.name.value.trim()})};
       document.body.append(pin,form);
@@ -54,7 +68,7 @@ theme(document.documentElement.dataset.theme||'light');
     try{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
         access_key:KEY,subject:`Portfolio comment: ${document.title.split(' – ')[0]}, ${comment.section}`,from_name:'Portfolio feedback',
-        message:comment.text,name:comment.name||'No name',page:location.origin+comment.page,section:comment.section,clicked:comment.on,
+        message:comment.text,name:comment.name||'No name',see_the_pin:comment.link,page:location.origin+comment.page,section:comment.section,clicked:comment.on,
         position:`${comment.x}% from the left, ${comment.y}% from the top of the section`,screen:comment.screen,botcheck:f.elements.botcheck.checked})});
       ok=r.ok&&(await r.json()).success===true;
     }catch{}
@@ -76,5 +90,32 @@ theme(document.documentElement.dataset.theme||'light');
   });
   move.onclick=()=>mode(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&layer){e.stopImmediatePropagation();mode(false);btn.focus()}});
-  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all('.pin').forEach(p=>p!==pin&&p.remove())}});
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all('.pin:not(.is-linked)').forEach(p=>p!==pin&&p.remove())}});
+})();
+
+(()=>{
+  let shown;
+  function go(){
+    const q=new URLSearchParams(location.hash.slice(1)), num=k=>(parseFloat(q.get(k))||0)/100;
+    shown?.remove();shown=null;
+    if(!q.has('pin'))return;
+    if(['light','dark'].includes(q.get('theme')))theme(q.get('theme'));
+    (q.get('open')||'').split('.').forEach(id=>{const t=document.getElementById(id);if(t?.matches('[role=tab][aria-selected=false]'))t.click()});
+    const [id,...way]=q.get('pin').split('.');
+    const el=way.reduce((n,i)=>n?.children[+i],id?document.getElementById(id):document.body);
+    const mark=shown=document.createElement('div');mark.className='pin is-linked';document.body.append(mark);
+    function put(){
+      const r=el?.getBoundingClientRect(), d=document.documentElement, there=r&&r.width&&r.height;
+      mark.style.left=(there?r.left+scrollX+r.width*num('x'):d.scrollWidth*num('px'))+'px';
+      mark.style.top=(there?r.top+scrollY+r.height*num('y'):d.scrollHeight*num('py'))+'px';
+      return there;
+    }
+    const there=put(), screen=q.get('screen')||'';
+    scrollTo({top:parseFloat(mark.style.top)-innerHeight/2,behavior:'instant'});
+    say((there?'The comment was left here':'This part of the page has changed. The comment was left around here')+(/^\d+x\d+$/.test(screen)?`, on a ${screen.replace('x',' x ')} screen`:'')+'.');
+    const watch=new ResizeObserver(()=>mark.isConnected?put():watch.disconnect());watch.observe(document.body);
+  }
+  const start=()=>document.fonts.ready.then(go);
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+  addEventListener('hashchange',go);
 })();

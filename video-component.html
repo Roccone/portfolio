@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Instrument+Serif:ital@1&display=swap">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="case.css?6">
+<link rel="stylesheet" href="case.css?7">
 <style>
 .col{--above:64px}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -72,10 +72,10 @@
 .swap{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;background:#fff;color:var(--navy);font-size:12px;font-weight:600;line-height:20px;white-space:nowrap;box-shadow:0 2px 8px #14144b2e;pointer-events:none}
 .editor .swap svg{width:14px;height:14px}
 .sizes{--on:#b93a08;--on-bg:#ffedd6;--on-line:#fbbd7c;--off:#fff;--off-line:#dcdcdc;--off-hover:#f0f0f0;--gap:6px;
-  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);width:min(100%,284px);padding:4px;border:1px solid var(--off-line);border-radius:12px;background:var(--off);color:var(--text);box-shadow:0 2px 8px #0002}
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);width:min(100%,284px);padding:4px;border:1px solid var(--off-line);border-radius:10px;background:var(--off);color:var(--text);box-shadow:0 2px 8px #0002}
 [data-theme=dark] .sizes{--on:#fdba74;--on-bg:#7d2e12;--on-line:#c2410c;--off:#383c41;--off-line:#383c41;--off-hover:#4a4f55}
-.sizes::before{content:"";position:absolute;box-sizing:border-box;left:4px;top:4px;bottom:4px;width:calc((100% - 8px - var(--gap))/2);border:1px solid var(--on-line);border-radius:8px;background:var(--on-bg);transform:translateX(calc((1 - var(--t))*(100% + var(--gap))))}
-.sizes button{position:relative;min-height:34px;padding:0 4px;border:0;border-radius:8px;background:none;color:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.sizes::before{content:"";position:absolute;box-sizing:border-box;left:4px;top:4px;bottom:4px;width:calc((100% - 8px - var(--gap))/2);border:1px solid var(--on-line);border-radius:var(--btn);background:var(--on-bg);transform:translateX(calc((1 - var(--t))*(100% + var(--gap))))}
+.sizes button{position:relative;min-height:34px;padding:0 4px;border:0;border-radius:var(--btn);background:none;color:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
 .sizes [aria-pressed=true]{color:var(--on)}
 @media (hover:hover){.sizes [aria-pressed=false]:hover{background:var(--off-hover)}}
 @media (pointer:coarse){.sizes button{min-height:44px}}
@@ -120,10 +120,10 @@
 .list{margin-top:var(--part)}
 .said{margin-top:32px}
 .bare{margin:var(--above) 0 0 -76px}
-.pick{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(252px,100%);margin-inline:auto;padding:4px;border:1px solid var(--soft);border-radius:12px;background:var(--panel);box-shadow:0 2px 6px #0000000f}
-.pick::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 14px)/2);border-radius:8px;background:var(--cta);transition:transform .25s ease}
+.pick{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(252px,100%);margin-inline:auto;padding:4px;border:1px solid var(--soft);border-radius:10px;background:var(--panel);box-shadow:0 2px 6px #0000000f}
+.pick::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 14px)/2);border-radius:var(--btn);background:var(--cta);transition:transform .25s ease}
 .pick:has(button:last-child[aria-selected=true])::before{transform:translateX(calc(100% + 6px))}
-.pick button{position:relative;min-height:34px;padding:0 4px;border:0;border-radius:8px;background:none;color:inherit;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
+.pick button{position:relative;min-height:34px;padding:0 4px;border:0;border-radius:var(--btn);background:none;color:inherit;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
 .pick [aria-selected=true]{color:#fff;font-weight:700}
 @media (hover:hover){.pick [aria-selected=false]:hover{background:var(--soft)}}
 @media (pointer:coarse){.pick button{min-height:44px}}
@@ -381,7 +381,7 @@
   <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
 </div>
 <script src="shared.js"></script>
-<script src="case.js?4"></script>
+<script src="case.js?5"></script>
 <script>
 (()=>{
   const cover=$('.cover'), editor=$('.editor'), slide=$('.slide'), grip=$('.grip'), sizes=all('.sizes button');
