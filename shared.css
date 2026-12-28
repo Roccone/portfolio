@@ -1,28 +1,29 @@
-:root{--btn:6px;--ui:#2c2c2c;--ui-line:#4d4d4d;--ui-text:#f5f5f5;--fill:#0064ee;--primary:#fa7315;--on-primary:#1f1f1f;--cta:#ea4a00;--cta-hover:#d13f00;--rail:96px;--menu-feedback:1}
-.rail{position:fixed;left:8px;top:8px;bottom:8px;width:80px;padding:16px 4px;background:var(--ui);color:var(--ui-text);border-radius:10px;z-index:6;overflow:auto;display:flex;flex-direction:column}
+:root{--btn:6px;--ui:#fff;--ui-line:#dcdcdc;--ui-text:#1f1f1f;--ui-hover:#ececec;--ui-btn:#ececec;--ui-btn-hover:#dcdcdc;--ui-on:#0064ee;--ui-on-bg:#e5f4ff;--ui-focus:#1f1f1f;--ui-ring:0 0 0 1px var(--ui-line);--ui-shadow:var(--ui-ring),0 4px 16px #0000001f;--fill:#0064ee;--primary:#fa7315;--on-primary:#1f1f1f;--cta:#ea4a00;--cta-hover:#d13f00;--rail:96px;--menu-feedback:1}
+[data-theme=dark]{--ui:#2c2c2c;--ui-line:#4d4d4d;--ui-text:#f5f5f5;--ui-hover:#444;--ui-btn:#444;--ui-btn-hover:#555;--ui-on:#a5d8ff;--ui-on-bg:#0f4577;--ui-focus:#fff;--ui-ring:0 0 #0000;--ui-shadow:0 4px 16px #0004}
+.rail{position:fixed;left:8px;top:8px;bottom:8px;width:80px;padding:16px 4px;background:var(--ui);color:var(--ui-text);border-radius:10px;box-shadow:var(--ui-ring);z-index:6;overflow:auto;display:flex;flex-direction:column}
 .rail li+li{margin-top:8px}
 .rail ul+ul{margin:16px 8px 0;padding-top:16px;border-top:1px solid var(--ui-line)}
 .rail a,.rail button{display:grid;justify-items:center;gap:2px;width:100%;padding:0;border:0;background:none;color:inherit;font-size:13px;line-height:20px;text-decoration:none;border-radius:var(--btn)}
 .rail svg{box-sizing:content-box;padding:10px;border-radius:var(--btn)}
-.rail :hover>svg{background:#444}
-.rail [aria-current]>svg{background:#0f4577;color:#a5d8ff}
+.rail :hover>svg{background:var(--ui-hover)}
+.rail [aria-current]>svg{background:var(--ui-on-bg);color:var(--ui-on)}
 .rail .links{margin-top:auto}
 @media (max-width:767px){.rail .links{display:none!important}}
 @media (min-width:768px){.rail .phone{display:none}}
 .sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
 
-.toolbar{position:fixed;left:calc(50% + var(--rail)/2);bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;background:var(--ui);color:var(--ui-text);border-radius:12px;box-shadow:0 4px 16px #0004;z-index:7}
+.toolbar{position:fixed;left:calc(50% + var(--rail)/2);bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;background:var(--ui);color:var(--ui-text);border-radius:12px;box-shadow:var(--ui-shadow);z-index:7}
 .toolbar a,.toolbar button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--btn);background:none;color:inherit}
-.toolbar a:hover,.toolbar button:hover{background:#444}
-.toolbar [aria-pressed=true]{background:var(--fill)!important}
-.toolbar hr{width:1px;height:32px;margin:0 4px;border:0;background:#777}
-.toolbar span{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:6px;background:var(--ui);font-size:13px;line-height:20px;white-space:nowrap;opacity:0;pointer-events:none}
+.toolbar a:hover,.toolbar button:hover{background:var(--ui-hover)}
+.toolbar [aria-pressed=true]{background:var(--fill)!important;color:#fff}
+.toolbar hr{width:1px;height:32px;margin:0 4px;border:0;background:var(--ui-line)}
+.toolbar span{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:6px;background:#2c2c2c;color:#f5f5f5;font-size:13px;line-height:20px;white-space:nowrap;opacity:0;pointer-events:none}
 .toolbar :hover>span,.toolbar :focus-visible>span{opacity:1}
 .index~.toolbar{left:calc(var(--rail) + 8px);transform:none}
 @media (max-width:1199px){.toolbar{display:none}}
 @media (min-width:1200px){.rail .say{display:none}}
 .rail .say [aria-pressed=true]>svg{background:var(--fill);color:#fff}
-.rail :focus-visible,.toolbar :focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.rail :focus-visible,.toolbar :focus-visible{outline:3px solid var(--ui-focus);outline-offset:-3px}
 
 .index{--edge:#dcdcdc;--edge-on:#c4c4c4;bottom:24px;width:240px;gap:4px;padding:0;border:0;background:none;text-align:left}
 [data-theme=dark] .index{--edge:#4d4d4d;--edge-on:#6a6a6a}

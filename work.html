@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Work – René Capuzzo</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="work.css">
+<style>
+.in{max-width:1160px}
+h1{max-width:none}
+.qa{margin-top:72px;display:grid;gap:96px}
+.qa li{--card:minmax(0,7fr);--say:minmax(0,5fr);display:grid;grid-template-columns:var(--card) var(--say);align-items:start}
+.label{grid-area:1/1;margin-bottom:10px}
+.frame{grid-area:2/1}
+.cv{aspect-ratio:16/9}
+.bubble{--in:22px;grid-area:2/2;position:relative;z-index:3;margin:72px 0 0 calc(-1*var(--in));display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 28px 26px 20px;background:var(--panel);border:1px solid var(--soft);border-radius:32px 32px 32px 4px;box-shadow:0 2px 4px #0000001a,0 8px 24px #00000026}
+.qa li:nth-child(2){grid-template-columns:var(--say) var(--card)}
+.qa li:nth-child(2) :is(.label,.frame){grid-column:2}
+.qa li:nth-child(2) .bubble{grid-column:1;margin:72px calc(-1*var(--in)) 0 0;border-radius:32px 32px 4px 32px}
+.bubble{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.frame:hover~.bubble,.frame:has(a:focus-visible)~.bubble{transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){.bubble{transition:none}.frame:hover~.bubble,.frame:has(a:focus-visible)~.bubble{transform:none}}
+.bubble b{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fafafa;box-shadow:0 0 0 1px var(--soft)}
+.bubble img{display:block;width:100%;height:auto}
+.bubble p{font-size:clamp(20px,1.9vw,27px);font-weight:600;line-height:1.25;letter-spacing:-.015em;text-wrap:pretty}
+.bubble span{display:block;margin-bottom:6px;font-size:14px;letter-spacing:0;line-height:1.4}
+.frame:hover .proj,.frame:has(a:focus-visible) .proj{box-shadow:0 1px 3px #0064ee1a,0 16px 40px #0064ee29}
+.frame:hover~.bubble,.frame:has(a:focus-visible)~.bubble{box-shadow:0 1px 3px #0064ee14,0 10px 28px #0064ee1f}
+.hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.bubble:hover .hit{bottom:-9px}
+.qa li:has(.bubble:hover) .frame::after{border:2px solid var(--blue)}
+.qa li:has(.bubble:hover) .frame::before{--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1 1h10v10H1z' fill='%23fff' stroke='%230d99ff' stroke-width='2'/%3E%3C/svg%3E")}
+.qa li:has(.bubble:hover) .proj{transform:translateY(-8px);box-shadow:0 1px 3px #0064ee1a,0 16px 40px #0064ee29}
+.bubble:hover{transform:translateY(-8px);box-shadow:0 1px 3px #0064ee14,0 10px 28px #0064ee1f}
+@media (prefers-reduced-motion:reduce){.qa li:has(.bubble:hover) .proj,.bubble:hover{transform:none}}
+@media (max-width:899px){
+  .qa{margin-top:40px;gap:80px}
+  .qa li,.qa li:nth-child(2){display:flex;flex-direction:column;align-items:stretch}
+  .bubble,.qa li:nth-child(2) .bubble{--tip:14px;order:0;margin:0 0 calc(var(--tip) + 6px);padding:18px 22px 20px 16px;gap:12px;border-radius:28px}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;transform:translateX(-50%) rotate(45deg);border:solid var(--soft);border-width:0 1px 1px 0;border-radius:0 0 4px 0;background:var(--panel)}
+  .label{order:1}.frame{order:2}
+  .bubble:hover,.frame:hover~.bubble,.frame:has(a:focus-visible)~.bubble{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Main">
+  <ul>
+    <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Home</span></a></li>
+    <li><a href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg><span>Work</span></a></li>
+    <li><a href="#" data-note="The About page is not ready yet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>About</span></a></li>
+  </ul>
+  <ul>
+    <li><button class="theme" type="button" aria-label="Dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><span>Dark</span></button></li>
+    <li class="phone"><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+  <ul class="links">
+    <li><button type="button" data-mail="renecapuzzo@gmail.com" aria-label="Copy email: renecapuzzo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email</span></button></li>
+    <li><a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+  </ul>
+</nav>
+<main class="page" id="main" tabindex="-1">
+<div class="in">
+<h1>I ask <strong>too many questions</strong>. Here are three of them.</h1>
+<ul class="qa"><li><p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>New feature in LessonUp’s web app</p><div class="frame"><div class="proj"><div class="cv presenter"><img src="img/presenter-cut.jpg" width="1230" height="604" alt="The lesson the class sees, with Teacher View in a smaller window on top"></div><div class="cap"><h2 class="name"><a href="presenter-mode.html">Presenter Mode</a></h2><span class="tag">New feature</span><p>Used by <strong>70%+</strong> of active teachers during class.</p></div></div></div>
+<div class="bubble"><a class="hit" href="presenter-mode.html" tabindex="-1" aria-hidden="true"></a><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><p><span>René</span>How can we reduce interruptions and help teachers stay confident in class?</p></div></li><li><p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>Companion web app for my own dice game</p><div class="frame"><div class="proj"><div class="cv so24"><div class="phones"><img src="img/so24-winner.png" width="320" height="568" alt="So24 final score, with the winner"><img src="img/so24-start.png" width="320" height="568" alt="So24 start screen"><img src="img/so24-turn.png" width="320" height="568" alt="A turn in So24, with the timer"></div></div><div class="cap"><h2 class="name"><a href="so24.html">So24</a></h2><span class="tag">Shipped</span><p>Scoring errors dropped from several per match to the <strong>occasional one</strong>.</p></div></div></div>
+<div class="bubble"><a class="hit" href="so24.html" tabindex="-1" aria-hidden="true"></a><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><p><span>René</span>What if players only had to think about the game?</p></div></li><li><p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>Redesign in LessonUp’s web app</p><div class="frame"><div class="proj"><div class="cv video"><img src="img/video-full.jpg" width="1100" height="668" alt="Lesson editor: a selected video on a slide, with handles to resize it"></div><div class="cap"><h2 class="name"><a href="video-component.html">Video component</a></h2><span class="tag">Redesign</span><p><strong>One</strong> video component instead of two, without breaking teachers’ lessons.</p></div></div></div>
+<div class="bubble"><a class="hit" href="video-component.html" tabindex="-1" aria-hidden="true"></a><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><p><span>René</span>Is it really impossible to have one component that does it all?</p></div></li></ul>
+</div>
+</main>
+<div class="toolbar" role="group" aria-label="Tools">
+  <button class="move" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 6-6 2.500L10.500 19z"/></svg><span>Move</span></button>
+  <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
+</div>
+<p class="note" role="status"></p>
+<script src="shared.js"></script>
+</body>
+</html>
