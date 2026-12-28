@@ -2,7 +2,44 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const note=$('.note');let noteTimer;
 function say(m){note.textContent=m;clearTimeout(noteTimer);noteTimer=setTimeout(()=>note.textContent='',5000)}
 all('[data-note]').forEach(a=>a.onclick=e=>{e.preventDefault();say(a.dataset.note)});
-all('[data-mail]').forEach(b=>b.onclick=async()=>{const m=b.dataset.mail;try{await navigator.clipboard.writeText(m);say('Email copied: '+m)}catch{say('Could not copy. The address is '+m)}});
+
+(()=>{
+  const pop=document.createElement('p');pop.className='copied';pop.setAttribute('role','status');document.body.append(pop);
+  let ctx,timer,label;
+  function name(text,on){
+    label.textContent=text;label.classList.toggle('is-copied',on);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)label.animate([{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}],{duration:250,easing:'ease-out'});
+  }
+  function plin(){
+    if(ctx?.state!=='running')return;
+    [[1318.5,0],[1975.5,.08]].forEach(([hz,wait])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime+wait;
+      o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+      o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.65);
+    });
+  }
+  function older(m,b){
+    const f=document.createElement('textarea');f.value=m;f.style.cssText='position:fixed;top:0;opacity:0';document.body.append(f);f.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch{}
+    f.remove();b.focus({preventScroll:true});return ok;
+  }
+  function put(b){
+    const r=b.getBoundingClientRect(), rail=b.closest('.rail')?.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight, y=r.top+r.height/2;
+    const left=rail?rail.right+12:Math.max(16,Math.min(r.left+r.width/2-w/2,innerWidth-w-16)), top=rail?Math.min(y-h/2,innerHeight-h-8):r.bottom+12;
+    pop.style.cssText=`left:${left}px;top:${top}px;transform-origin:${rail?'left center':r.left+r.width/2-left+'px top'}`;
+  }
+  function hide(){pop.classList.remove('is-on');if(label)name('Email',false);timer=setTimeout(()=>pop.textContent='',200)}
+  all('[data-mail]').forEach(b=>b.onclick=async()=>{
+    const m=b.dataset.mail;
+    try{ctx??=new AudioContext();ctx.resume()}catch{}
+    try{await navigator.clipboard.writeText(m)}catch{if(!older(m,b)){say('Could not copy. The address is '+m);return}}
+    clearTimeout(timer);pop.classList.remove('is-on');
+    pop.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.500 14.500l3.700 3.700 7.300-7.900"/></svg><span>Email copied to your clipboard</span>';
+    put(b);pop.classList.add('is-on');plin();
+    label=b.querySelector('span');if(label&&!label.classList.contains('is-copied'))name('Copied!',true);
+    timer=setTimeout(hide,3000);
+  });
+})();
 
 function theme(v){document.documentElement.dataset.theme=v;const n=v==='dark'?'Light':'Dark';$('.theme span').textContent=n;$('.theme').setAttribute('aria-label',n+' theme')}
 $('.theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(v);try{localStorage.setItem('theme',v)}catch{}};
