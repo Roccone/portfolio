@@ -106,7 +106,7 @@ h1 .job{font:italic 400 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing
   :root{--z:clamp(1,min(tan(atan2(100vw - 144px,1296px)),tan(atan2(100vh - 48px,852px))),2.5);
     --w:calc((100vw - 144px)/var(--z));--h:calc((100vh - 48px)/var(--z));
     --gx:clamp(clamp(48px,5.5vw,79px),var(--w) - 1217px,158px);--sw:min(var(--w),1375px);
-    --hb:calc(439px + (var(--sw) - var(--gx))*.75/2.21);--e:clamp(0px,(var(--h) - var(--hb))/2,50px);
+    --hb:calc(439px + (var(--sw) - var(--gx))*.75*9/16);--e:clamp(0px,(var(--h) - var(--hb))/2,50px);
     --sh:max(720px,min(var(--h),var(--hb) + 2*var(--e)));
     --mx:max(0px,(100vw - 144px - var(--sw)*var(--z))/2);--my:max(0px,(100vh - 48px - var(--sh)*var(--z))/2)}
   .canvas{padding-bottom:24px;min-height:100vh;display:grid;align-items:center}
@@ -117,6 +117,7 @@ h1 .job{font:italic 400 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing
   .wins .set{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .view{grid-area:3/2;align-self:end;margin:0}
   .work,.tabset,.case{min-height:0}
+  .tabset{max-height:calc((var(--sw) - var(--gx))*.75*9/16)}
 }
 @media (max-width:767px),(min-width:1200px) and (max-width:1411px){:root{--view:411px}}
 @supports (width:round(down,3px,2px)){@media (min-width:1412px){:root{--view:calc(round(down,570px*var(--z),190px)/var(--z))}}}
