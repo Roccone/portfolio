@@ -20,13 +20,13 @@ clickAway(e=>{
   open(false);return e.pointerType!=='mouse';
 });
 
-let last=scrollY, down=false;
-function direction(){
-  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
-  if(Math.abs(y-last)<8)return;
-  down=y>last;last=y;
-}
-addEventListener('keydown',e=>{if(e.key==='Tab'){down=false;where()}});
+$('.index-bar').insertAdjacentHTML('beforeend','<svg class="index-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M13 12h7M13 18h7"/><path d="M4 6h.01M8 12h.01M8 18h.01" stroke-width="3" stroke-linecap="round"/></svg>');
+$('.layers').insertAdjacentHTML('beforeend','<hr><label class="index-only"><input type="checkbox">Icon only</label>');
+const only=$('.index-only input'), saved=()=>{try{return localStorage.getItem('index-icon')}catch{return null}};
+function shape(){const s=saved()??only.dataset.now, on=s?s==='yes':innerWidth<1200;only.checked=on;document.documentElement.dataset.index=on?'icon':'bar'}
+only.onchange=()=>{const v=only.checked?'yes':'no';only.dataset.now=v;try{localStorage.setItem('index-icon',v)}catch{}shape()};
+only.parentElement.addEventListener('click',e=>{if(e.detail&&Date.now()-since<400)e.preventDefault()});
+addEventListener('resize',shape);shape();
 
 function where(){
   let n=parts.filter(p=>p.getBoundingClientRect().top<100).length-1;
@@ -36,7 +36,6 @@ function where(){
   links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   $('.index b').textContent=parts[n].dataset.name;
   const cover=$('.cover'), top=innerWidth<768?n<1:cover&&cover.getBoundingClientRect().bottom>innerHeight-108;
-  const reading=innerWidth<1200&&down&&!index.matches(':focus-visible');
-  index.classList.toggle('is-off',(top||reading)&&!list.classList.contains('is-open'));
+  index.classList.toggle('is-off',top&&!list.classList.contains('is-open'));
 }
-addEventListener('scroll',()=>{direction();where()},{passive:true});addEventListener('resize',where);where();
+addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();

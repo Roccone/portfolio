@@ -1,0 +1,19 @@
+.rail .more,.more-sheet{display:none}
+@media (max-width:767px){
+  .rail .more{display:block}
+  .rail .phone{display:none}
+  .rail>ul:first-child{flex:1}.rail>ul:first-child>li{flex:1 1 0}
+  .rail>ul:not(:first-child,.more-sheet){display:none}
+    .bar a,.bar button{display:none!important}
+    .rail ul.more-sheet{position:absolute;left:auto;right:8px;bottom:calc(100% + 8px);display:block;width:192px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;padding:8px;border-radius:calc(var(--btn) + 8px);background:var(--ui);box-shadow:var(--ui-shadow)}
+  .rail ul.more-sheet[hidden]{display:none}
+  .rail .more-sheet :is(a,button){display:flex;align-items:center;gap:12px;height:48px;padding:0 12px;font-size:16px;text-align:left}
+  .rail .more-sheet :is(a,button)>svg{flex:none;padding:0;background:none}
+  .rail .more-sheet :is(a,button):hover{background:var(--ui-hover)}
+  .rail .more-sheet .say [aria-pressed=true]{background:var(--fill);color:#fff}
+  .more-sheet li:first-child{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--ui-line)}
+  .rail .more [aria-expanded=true]>svg{background:var(--ui-hover)}
+    .copied.from-more{left:16px!important;top:16px!important}
+    .rail:has(.more-sheet:not([hidden]))~.note{top:16px;bottom:auto}
+    .rail:not([data-side=game]):has(.say [aria-pressed=true]) .more button>svg{background:var(--fill);color:#fff}
+}

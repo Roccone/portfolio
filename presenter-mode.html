@@ -227,6 +227,7 @@ header+.part{padding-top:64px}
 @media (prefers-reduced-motion:reduce){.look *,.notes *,.layers a{transition:none!important}.beam i{animation:none!important;opacity:.45}.pause{display:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="more.css">
 <link rel="stylesheet" href="next.css">
 </head>
 <body>
@@ -399,11 +400,11 @@ header+.part{padding-top:64px}
 <p class="note" role="status"></p>
 
 <div class="toolbar" role="group" aria-label="Tools">
-  <button class="move" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 6-6 2.500L10.500 19z"/></svg><span>Move</span></button>
   <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
 </div>
 <script src="shared.js"></script>
-<script src="case.js?5"></script>
+<script src="more.js"></script>
+<script src="case.js?7"></script>
 <script>
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-in',e.isIntersecting)),{threshold:.5});
 all('.beam').forEach(b=>{

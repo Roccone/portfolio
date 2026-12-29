@@ -7,8 +7,9 @@
 <title>René Capuzzo – Product designer</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@300;400;900&family=Caveat:wght@700&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}
+try{document.documentElement.dataset.profile=localStorage.getItem('profile')==='game'?'game':'design'}catch{document.documentElement.dataset.profile='design'}</script>
 <style>
 @property --z{syntax:"<number>";inherits:true;initial-value:1}
 @property --w{syntax:"<length>";inherits:true;initial-value:0px}
@@ -124,7 +125,7 @@ h1 .job{font:italic 400 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing
 }
 @media (max-width:767px),(min-width:1200px) and (max-width:1411px){:root{--view:411px}}
 @supports (width:round(down,3px,2px)){@media (min-width:1412px){:root{--view:calc(round(down,570px*var(--z),190px)/var(--z))}}}
-@media (min-width:1200px){.toolbar{zoom:var(--z);left:min(50% + var(--rail)/2/var(--z),100% - var(--view) - 92px - (24px + var(--mx))/var(--z))!important;bottom:calc((24px + var(--my))/var(--z))!important}}
+@media (min-width:1200px){.toolbar{zoom:var(--z);left:min(50% + var(--rail)/2/var(--z),100% - var(--view) - 107px - (24px + var(--mx))/var(--z))!important;bottom:calc((24px + var(--my))/var(--z))!important}}
 
 .slot{position:relative;flex:1;min-height:150px}
 .portrait{position:absolute;inset:0;background:var(--img);user-select:none;-webkit-user-select:none}
@@ -245,6 +246,17 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
 @media (prefers-reduced-motion:reduce){.scene svg{transition:none}}
 </style>
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="more.css">
+<link rel="stylesheet" href="flip.css">
+<link rel="stylesheet" href="flip-grass.css">
+<style>
+:root{--dot:#cfcfcf}[data-theme=dark]{--dot:#4a4a4a}
+@media (min-width:768px){
+  body{background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px);background-size:20px 20px}
+  body::before{content:"";position:fixed;inset:0 0 0 var(--rail);z-index:-1;background:radial-gradient(66% 74% at 50% 50%,var(--bg) 58%,transparent)}
+  h1[data-side=design]{background:var(--bg)}
+}
+</style>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -255,7 +267,7 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
   <a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg></a>
 </header>
 
-<nav class="rail" aria-label="Main">
+<nav class="rail" data-side="design" aria-label="Main">
   <ul>
     <li><a href="#main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Home</span></a></li>
     <li><a href="work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg><span>Work</span></a></li>
@@ -272,34 +284,55 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
   </ul>
 </nav>
 
-<div class="top">
-  <button class="prof" type="button" aria-expanded="false" aria-controls="profiles" aria-label="Switch profile. Now: Product designer"><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
-  <button class="tools-btn" type="button" aria-expanded="false" aria-controls="tools">Design</button>
+<div class="top" data-side="design">
+  <button class="prof" type="button" aria-expanded="false" aria-controls="profiles" aria-label="Switch profile. Now: Product designer"><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><span class="b" aria-hidden="true">Board games</span><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span></button>
+  <button class="tools-btn a" type="button" aria-expanded="false" aria-controls="tools">Design</button>
   <div class="pop" id="profiles" hidden>
     <div class="me"><b><img src="img/rene-logo.png" width="120" height="120" alt=""></b><span>René Capuzzo<small>Free</small></span></div>
     <p>Switch profile</p>
     <button type="button" aria-pressed="true">Product designer <span aria-hidden="true">✓</span></button>
-    <button type="button" disabled>Board game maker <span>later</span></button>
+    <button type="button" aria-pressed="false">Board game designer <span aria-hidden="true"></span></button>
   </div>
 </div>
 
 <main class="canvas" id="main" tabindex="-1">
   <div class="sheet">
-    <h1>A <strong class="job">product designer</strong> who doesn’t stop at <strong class="ask">the brief</strong>, but keeps asking until messy problems become <strong class="result">simple products</strong>.</h1>
+    <h1 data-side="design"><span class="a">A <strong class="job">product designer</strong> who doesn’t stop at <strong class="ask">the brief</strong>, but keeps asking until messy problems become <strong class="result">simple products</strong>.</span><span class="label b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>headline</span><span class="b piece-of">A <strong>board game designer</strong> trying to make games <br class="wide">that even <strong class="ask">non-believers</strong> would <strong class="result">enjoy playing</strong>.</span></h1>
 
     <section class="face" aria-label="Photo">
-      <div class="slot">
-        <div class="portrait">
+      <div class="slot" data-side="design">
+        <div class="portrait a">
           <p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span class="name">René Capuzzo</span></p>
           <div class="scene"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="42" r="19"/><path d="M12 120c2-34 16-50 38-50s36 16 38 50z"/></svg><p id="pose">René, normal photo</p></div>
           <button class="pick" type="button" aria-pressed="false" aria-label="Photo of René. Select it to resize or flip it"></button>
           <span class="h nw"></span><span class="h ne"></span><span class="h sw"></span><span class="h se"></span>
         </div>
+        <p class="label b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg>hero_card</p>
+        <div class="hero b">
+          <div class="hero-face"><div class="bubble-art"><svg viewBox="0 0 200 257" aria-hidden="true"><defs>
+<filter id="water" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="2" seed="21" result="big"/><feDisplacementMap in="SourceGraphic" in2="big" scale="34" xChannelSelector="R" yChannelSelector="G" result="a"/>
+<feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="4" result="fine"/><feDisplacementMap in="a" in2="fine" scale="5" xChannelSelector="G" yChannelSelector="R" result="wet"/>
+<feGaussianBlur in="wet" stdDeviation="2.4" result="soft"/><feFlood flood-color="#063f4c" flood-opacity=".9"/><feComposite in2="soft" operator="out"/><feComposite in2="wet" operator="in" result="edge"/>
+<feTurbulence type="fractalNoise" baseFrequency=".013 .011" numOctaves="4" seed="9" result="cloud"/><feColorMatrix in="cloud" values="0 0 0 0 .03  0 0 0 0 .3  0 0 0 0 .38  2 0 0 0 -1"/><feComposite in2="wet" operator="in" result="dark"/>
+<feColorMatrix in="cloud" values="0 0 0 0 .86  0 0 0 0 .97  0 0 0 0 .9  0 2.200 0 0 -1.120"/><feComposite in2="wet" operator="in" result="light"/>
+<feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  0 0 1.500 0 -.8"/><feComposite in2="wet" operator="in" result="grain"/>
+<feMerge><feMergeNode in="wet"/><feMergeNode in="light"/><feMergeNode in="dark"/><feMergeNode in="edge"/><feMergeNode in="grain"/></feMerge></filter>
+<filter id="drop" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".8" result="s"/><feFlood flood-color="#063f4c" flood-opacity=".7"/><feComposite in2="s" operator="out"/><feComposite in2="d" operator="in" result="e"/><feMerge><feMergeNode in="d"/><feMergeNode in="e"/></feMerge></filter>
+<filter id="melt" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="17"/></filter><clipPath id="blot"><path id="blot-shape" d="M92 6c30-9 58 1 77 12 22 13 17 41 23 68 5 24-5 40-1 66 5 31 4 62-14 82-19 20-46 13-73 18-31 5-64 4-82-15C2 217 14 190 9 160 5 135-3 117 4 88 10 61 3 38 24 21 43 6 67 13 92 6z"/></clipPath></defs>
+<g filter="url(#water)"><g clip-path="url(#blot)"><path fill="#2b9a98" d="M-20-20h240v300H-20z"/><g filter="url(#melt)"><ellipse cx="96" cy="98" rx="50" ry="56" fill="#a5e6cf"/><ellipse cx="168" cy="52" rx="36" ry="44" fill="#2f86b5"/><ellipse cx="28" cy="150" rx="26" ry="50" fill="#3fae7f"/><path fill="#0b5f6d" d="M-20 186c60-14 160-18 240 0v100H-20z"/></g></g></g>
+<g filter="url(#drop)"><g fill="#2b9a98" fill-opacity=".8"><ellipse cx="180.7" cy="8.0" rx="6.5" ry="6.6"/><ellipse cx="203.5" cy="17.7" rx="4.1" ry="3.7"/><ellipse cx="197.7" cy="3.7" rx="5.3" ry="4.7"/><ellipse cx="160.5" cy="10.2" rx="1.7" ry="1.6"/><ellipse cx="188.3" cy="26.2" rx="1.4" ry="1.3"/><ellipse cx="175.8" cy="24.0" rx="1.3" ry="1.3"/><ellipse cx="172.5" cy="2.5" rx="1.4" ry="1.6"/><ellipse cx="168.2" cy="27.2" rx="1.8" ry="1.9"/><ellipse cx="157.7" cy="20.5" rx="1.9" ry="1.7"/><ellipse cx="189.6" cy="-22.7" rx="0.8" ry="1.0"/><ellipse cx="197.4" cy="-26.0" rx="1.2" ry="1.1"/><ellipse cx="198.6" cy="-13.6" rx="0.8" ry="0.7"/><ellipse cx="210.1" cy="-0.1" rx="2.5" ry="2.5"/><ellipse cx="205.8" cy="-28.6" rx="2.2" ry="2.2"/><ellipse cx="-2.3" cy="252.5" rx="5.6" ry="5.5"/><ellipse cx="13.7" cy="262.8" rx="4.8" ry="4.4"/><ellipse cx="2.0" cy="276.4" rx="1.4" ry="1.4"/><ellipse cx="34.1" cy="243.5" rx="1.0" ry="1.1"/><ellipse cx="-1.9" cy="273.9" rx="1.0" ry="0.8"/><ellipse cx="5.8" cy="222.4" rx="2.0" ry="1.8"/><ellipse cx="0.2" cy="209.5" rx="2.4" ry="2.4"/><ellipse cx="27.6" cy="263.9" rx="2.6" ry="2.6"/><ellipse cx="37.0" cy="257.0" rx="1.2" ry="1.2"/><ellipse cx="18.8" cy="275.3" rx="1.7" ry="2.0"/><ellipse cx="65.3" cy="261.9" rx="2.4" ry="2.6"/><ellipse cx="-3.4" cy="224.2" rx="0.8" ry="0.7"/><ellipse cx="33.1" cy="275.2" rx="1.4" ry="1.6"/><ellipse cx="1.8" cy="114.3" rx="2.0" ry="1.9"/></g><g fill="#2f86b5" fill-opacity=".7"><ellipse cx="204.1" cy="-6.2" rx="3.8" ry="3.4"/><ellipse cx="192.2" cy="-7.1" rx="7.0" ry="8.0"/><ellipse cx="204.0" cy="-13.7" rx="3.2" ry="3.8"/><ellipse cx="198.5" cy="41.2" rx="2.6" ry="3.0"/><ellipse cx="194.3" cy="11.1" rx="2.5" ry="3.0"/><ellipse cx="177.7" cy="30.4" rx="1.2" ry="1.3"/><ellipse cx="206.1" cy="-19.2" rx="1.8" ry="1.7"/><ellipse cx="177.5" cy="-24.9" rx="1.8" ry="1.9"/><ellipse cx="192.8" cy="20.8" rx="3.4" ry="3.4"/><ellipse cx="185.9" cy="44.4" rx="1.7" ry="1.8"/><ellipse cx="190.9" cy="14.4" rx="1.0" ry="1.0"/><ellipse cx="162.6" cy="0.1" rx="1.3" ry="1.2"/><ellipse cx="171.4" cy="-5.0" rx="2.0" ry="2.3"/><ellipse cx="167.9" cy="5.5" rx="2.3" ry="2.2"/><ellipse cx="11.9" cy="277.9" rx="3.2" ry="3.8"/><ellipse cx="26.4" cy="226.2" rx="2.4" ry="2.2"/><ellipse cx="18.5" cy="268.1" rx="1.1" ry="1.0"/><ellipse cx="31.7" cy="231.5" rx="1.1" ry="1.1"/><ellipse cx="15.2" cy="256.2" rx="1.0" ry="1.0"/><ellipse cx="16.1" cy="234.1" rx="2.2" ry="2.2"/><ellipse cx="11.7" cy="224.8" rx="1.7" ry="1.6"/><ellipse cx="8.5" cy="250.5" rx="1.0" ry="0.8"/><ellipse cx="61.3" cy="249.9" rx="2.9" ry="2.6"/><ellipse cx="6.9" cy="280.7" rx="1.0" ry="1.1"/><ellipse cx="25.6" cy="249.1" rx="1.1" ry="1.0"/><ellipse cx="90.7" cy="-11.6" rx="1.4" ry="1.3"/><ellipse cx="174.2" cy="33.5" rx="1.4" ry="1.7"/></g><g fill="#0b5f6d" fill-opacity=".45"><ellipse cx="174.2" cy="43.9" rx="1.0" ry="1.2"/><ellipse cx="127.2" cy="57.2" rx="1.1" ry="1.2"/><ellipse cx="134.5" cy="57.1" rx="2.4" ry="2.0"/><ellipse cx="149.6" cy="50.8" rx="1.4" ry="1.3"/><ellipse cx="180.1" cy="77.3" rx="2.6" ry="3.1"/><ellipse cx="172.2" cy="67.8" rx="2.5" ry="2.4"/><ellipse cx="161.8" cy="69.0" rx="1.6" ry="1.4"/><ellipse cx="27.0" cy="207.5" rx="0.8" ry="0.8"/><ellipse cx="144.6" cy="167.5" rx="1.4" ry="1.3"/><ellipse cx="117.3" cy="182.5" rx="1.0" ry="0.8"/><ellipse cx="99.1" cy="132.2" rx="1.1" ry="1.2"/><ellipse cx="43.9" cy="28.3" rx="1.6" ry="1.6"/><ellipse cx="102.2" cy="150.2" rx="1.0" ry="1.0"/><ellipse cx="67.9" cy="82.0" rx="1.0" ry="1.0"/><ellipse cx="159.9" cy="148.0" rx="1.9" ry="1.9"/></g></g></svg></div>
+            <h2>René</h2></div>
+          <button class="stat xp" type="button" aria-label="XP 14+: years creating games"><small>XP</small>14+</button>
+          <div class="slip-wrap" aria-hidden="true"><p class="slip of-xp">years creating games</p></div>
+          <button class="stat hp" type="button" aria-label="40 years old, but keep it a secret"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#d3302c" d="M25 45C12 35 3 27 4 15 5 5 18 2 25 12 32 2 45 5 46 15c1 12-8 20-21 30z"/><path fill="none" stroke="#fff" stroke-width="2.200" stroke-opacity=".55" d="M10 14c1-3 3-4 6-4"/></svg><b>40</b></button>
+          <div class="slip-wrap" aria-hidden="true"><p class="slip of-hp"><svg viewBox="0 0 50 50"><path fill="#28303f" d="M39 17c4-4 7-4 9-3-2 2-3 3-3 5 2 0 3 1 4 3-4 1-7 0-10-2z"/><path fill="#28303f" d="M22 5c12 0 19 8 19 20S34 45 22 45 4 37 4 25 10 5 22 5z"/><path fill="#fffdf4" d="M7 20c9-3 21-3 31 0 1 4 1 7-1 10-9 2-19 2-28 0-2-3-3-6-2-10z"/><path d="M12 21l6 3M33 21l-6 3"/><path stroke-width="3.500" d="M16 26.500v.1M29 26.500v.1"/></svg>years old, but keep it a secret</p></div>
+        </div>
       </div>
     </section>
 
-    <div class="col">
-    <section class="btns" aria-labelledby="btns">
+    <div class="col" data-side="design">
+    <section class="btns a" aria-labelledby="btns">
       <h2 class="label" id="btns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg> case_studies_buttons</h2>
       <div class="variants tabs" role="tablist" aria-labelledby="btns">
         <button class="primary" type="button" role="tab" id="t-presenter" aria-controls="p-presenter" aria-selected="true" aria-label="Presenter Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H5zM2 19.500h20"/></svg><span>Presenter<i> Mode</i></span></button>
@@ -308,7 +341,7 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
       </div>
     </section>
 
-    <section class="work" aria-labelledby="cases">
+    <section class="work a" aria-labelledby="cases">
       <h2 class="label" id="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg> case_studies</h2>
       <div class="tabset">
         <article class="case" role="tabpanel" id="p-presenter" aria-labelledby="t-presenter">
@@ -327,17 +360,35 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
       </div>
     </section>
 
+    <section class="games b" aria-label="Games">
+      <p class="label" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg>boardgames_card</p>
+      <div class="variants"><ul>
+        <li data-game="sukkube" class="g-sukkube"><button type="button" aria-haspopup="dialog" aria-label="Sukkube, published game"><span class="gface"><span class="gin"><span class="gtag">Published</span><span class="gart todo"><span>Box art<br>coming soon</span></span><span class="gname">Sukkube</span></span></span></button>
+          <template><div class="gface"><div class="gin"><span class="gtag">Published</span><span class="gart todo"><span>Box art<br>coming soon</span></span><h2 class="gname">Sukkube</h2><div class="gbody"><p>The story of this game is coming soon.</p></div></div></div></template></li>
+        <li data-game="so24" class="g-so24"><button type="button" aria-haspopup="dialog" aria-label="So24, dice game"><span class="gface"><span class="gin"><span class="gtag">Dice game</span><span class="gart dark"><svg viewBox="0 0 220 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M110 0l130 130-130 130L-20 130z"/><path opacity=".8" d="M110 30l100 100-100 100L10 130z"/><path opacity=".55" d="M110 58l72 72-72 72-72-72z"/></svg><img src="img/so24-die.svg" width="66" height="74" alt=""></span><span class="gname">So24</span></span></span></button>
+          <template><div class="gface"><div class="gin"><span class="gtag">Dice game</span><span class="gart dark"><svg viewBox="0 0 220 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M110 0l130 130-130 130L-20 130z"/><path opacity=".8" d="M110 30l100 100-100 100L10 130z"/><path opacity=".55" d="M110 58l72 72-72 72-72-72z"/></svg><img src="img/so24-die.svg" width="66" height="74" alt=""></span><h2 class="gname">So24</h2><div class="gbody"><p>A hectic game for two. Each turn is only 20, 30 or 40 seconds.</p><a class="gread" href="so24.html" aria-label="Read So24">Read</a></div></div></div></template></li>
+        <li data-game="spara" class="g-spara"><button type="button" aria-haspopup="dialog" aria-label="Sparafurmis, published game"><span class="gface"><span class="gin"><span class="gtag">Published</span><span class="gart todo"><span>Box art<br>coming soon</span></span><span class="gname">Sparafurmis</span></span></span></button>
+          <template><div class="gface"><div class="gin"><span class="gtag">Published</span><span class="gart todo"><span>Box art<br>coming soon</span></span><h2 class="gname">Sparafurmis</h2><div class="gbody"><p>The story of this game is coming soon.</p></div></div></div></template></li>
+      </ul></div>
+    </section>
     </div>
 
     <svg class="link" aria-hidden="true"><path/></svg>
 
-    <section class="wins" aria-labelledby="wins">
-      <h2 class="label" id="wins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 15v4M8 20h8"/></svg> achievements</h2>
-      <ul class="set variants">
+    <section class="wins" data-side="design" aria-label="Achievements">
+      <h2 class="label a" id="wins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 15v4M8 20h8"/></svg> achievements</h2>
+      <ul class="set variants a">
         <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.5-4.500 3-6.500 6.500-6.500s6 2 6.500 6.500M16 5a3.500 3.500 0 010 6.500M18 14c2 .8 3.200 2.800 3.500 6"/></svg><strong>30,000+</strong></div><p>teachers interact with my designs every month</p></li>
         <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg><strong>70%+</strong></div><p>of active teachers use Presenter Mode</p></li>
         <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.800 16.200h.01M12 12h.01M16.200 7.800h.01" stroke-width="3.200"/></svg><strong>2</strong></div><p>published board games</p></li>
         <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c6 1.500 12 1.500 18 0M5 10h14M8 6v14M16 6v14"/></svg><strong>N4</strong></div><p>in Japanese (JLPT exam)</p></li>
+      </ul>
+      <p class="label b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg>achievement_token</p>
+      <ul class="equip variants b">
+        <li><div><strong>+2</strong><svg viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#leaf)" d="M25 2.500L45.500 23H34.500v20.500h-19V23H4.500z"/></svg></div><p>published games</p></li>
+        <li><div><svg viewBox="0 0 50 46" aria-hidden="true"><g id="sword"><path fill="#f2f6f7" d="M5 3l8 1.500 22 25-2.500 2.500z"/><path fill="#9fb0b9" d="M5 3l2 8 23.500 23 2.300-2.300z"/><path fill="url(#gold)" d="M23.500 35.500l13-13 3.500 3.500-13 13z"/><path fill="url(#red)" d="M33.500 35.500l3.500-3.500 7.500 8-3.500 3.500z"/></g><use href="#sword" transform="matrix(-1 0 0 1 50 0)"/></svg><strong>160+</strong></div><p>games played</p></li>
+        <li><div><svg viewBox="0 0 50 46" aria-hidden="true"><path fill="#8fc4ec" d="M9 8l5-4h12l-4 4z"/><path fill="url(#blue)" d="M9 8h13v14H9z"/><path fill="#24568a" d="M22 8l4-4v14l-4 4z"/><path fill="url(#red)" d="M29 22c2-3.500 2.500-6 2-8.500a5.200 5.200 0 118 0c-.5 2.500 0 5 2 8.500z"/><path fill="url(#wood)" d="M5 20h40l-1.500 23.500h-37z"/><path fill="none" stroke-width="1.300" d="M5.800 31.500h38.400"/><path fill="#2a160a" stroke="none" d="M19.500 25h11v2.600h-11z"/></svg><strong>11</strong></div><p>prototypes built</p></li>
+        <li><div><svg viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#red)" d="M25 2c5 0 8 4 7.500 8-.3 2-1 4-2 5 6 2 15 5 16 9 .5 4-4 4-11 3 1 5 5 10 7 15 .5 2-.5 2-2 2H31c-2 0-2-1-3-2l-3-6-3 6c-1 1-1 2-3 2H9.500c-1.500 0-2.500 0-2-2 2-5 6-10 7-15-7 1-11.500 1-11-3 1-4 10-7 16-9-1-1-1.700-3-2-5C17 6 20 2 25 2z"/></svg><strong>+1</strong></div><p>partner in crime (Marco)</p></li>
       </ul>
     </section>
 
@@ -353,6 +404,7 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
     <div class="dist dh" aria-hidden="true" hidden><span></span></div>
   </div>
 </main>
+<script>document.querySelectorAll('[data-side]').forEach(e=>e.dataset.side=document.documentElement.dataset.profile)</script>
 
 <aside class="right" id="tools" aria-label="Design panel">
   <section class="photo-tools" aria-labelledby="lay">
@@ -375,12 +427,13 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
   <button class="close" type="button">Close</button>
 </aside>
 <div class="toolbar" role="group" aria-label="Tools">
-  <button class="move" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 6-6 2.500L10.500 19z"/></svg><span>Move</span></button>
   <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
 </div>
+<svg class="defs" aria-hidden="true"><filter id="cut" x="-15%" y="-15%" width="135%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".1 .22" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .13 0 0 0 0 .03 .7 0 0 0 -.3"/><feComposite in2="SourceGraphic" operator="in" result="brush"/><feOffset in="SourceAlpha" dx="-2.200" dy="-2.800"/><feGaussianBlur stdDeviation="1.400" result="lb"/><feComposite in="SourceAlpha" in2="lb" operator="out" result="low"/><feFlood flood-color="#3b1604" flood-opacity=".5"/><feComposite in2="low" operator="in" result="shade"/><feOffset in="SourceAlpha" dx="2.800" dy="3.200"/><feGaussianBlur stdDeviation=".9" result="hb"/><feComposite in="SourceAlpha" in2="hb" operator="out" result="high"/><feFlood flood-color="#ffeccb" flood-opacity=".3"/><feComposite in2="high" operator="in" result="light"/><feDropShadow in="SourceGraphic" dx="1" dy="1.800" stdDeviation="1" flood-color="#2a1204" flood-opacity=".45" result="drawn"/><feMerge><feMergeNode in="drawn"/><feMergeNode in="brush"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge></filter><linearGradient id="coral" x2=".4" y2="1"><stop offset="0" stop-color="#fb8465"/><stop offset="0.5" stop-color="#e35337"/><stop offset="1" stop-color="#b8331f"/></linearGradient><linearGradient id="red" x2=".4" y2="1"><stop offset="0" stop-color="#ee6a4b"/><stop offset="1" stop-color="#b32a1b"/></linearGradient><linearGradient id="leaf" x2=".4" y2="1"><stop offset="0" stop-color="#b4d65a"/><stop offset="1" stop-color="#5f8f2a"/></linearGradient><linearGradient id="gold" x2=".4" y2="1"><stop offset="0" stop-color="#ffdc7a"/><stop offset="1" stop-color="#cd8a22"/></linearGradient><linearGradient id="blue" x2=".4" y2="1"><stop offset="0" stop-color="#6fb0e2"/><stop offset="1" stop-color="#2a649e"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#dda66a"/><stop offset="1" stop-color="#a8693a"/></linearGradient><linearGradient id="wood2" x2="0" y2="1"><stop offset="0" stop-color="#a96e3c"/><stop offset="1" stop-color="#7c4823"/></linearGradient><linearGradient id="straw" x2=".4" y2="1"><stop offset="0" stop-color="#ffe68e"/><stop offset="1" stop-color="#eab444"/></linearGradient><linearGradient id="straw2" x2="0" y2="1"><stop offset="0" stop-color="#d99a35"/><stop offset="1" stop-color="#a96a20"/></linearGradient><linearGradient id="steel" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d5dfe4"/><stop offset="0.52" stop-color="#a5b3bb"/><stop offset="1" stop-color="#8d9ca5"/></linearGradient><linearGradient id="in" x2="0" y2="1"><stop offset="0" stop-color="#1f7ddb"/><stop offset="1" stop-color="#0a56a6"/></linearGradient><linearGradient id="sheet" x2="0" y2="1"><stop offset="0" stop-color="#d9b06a"/><stop offset="0.22" stop-color="#fbe9bd"/><stop offset="0.75" stop-color="#fbe9bd"/><stop offset="1" stop-color="#d3a862"/></linearGradient><linearGradient id="roll" x2="0" y2="1"><stop offset="0" stop-color="#e9c98a"/><stop offset="0.3" stop-color="#fff3d0"/><stop offset="0.65" stop-color="#ecc988"/><stop offset="1" stop-color="#a9753a"/></linearGradient><linearGradient id="band" x2="0" y2="1"><stop offset="0" stop-color="#d9503a"/><stop offset="0.3" stop-color="#f27a5e"/><stop offset="1" stop-color="#8f2115"/></linearGradient><radialGradient id="space" cx=".5" cy=".48" r=".55"><stop offset=".25" stop-color="#ffefcb"/><stop offset="1" stop-color="#e2a65c"/></radialGradient><linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="0"><stop stop-color="#4db3f0"/><stop offset="1" stop-color="#f06bc0"/></linearGradient></svg>
 <p class="note" role="status"></p>
 <script src="shared.js"></script>
 <script src="garden.js"></script>
+<dialog class="show"><canvas aria-hidden="true"></canvas><div class="float"><div class="halo"></div><div class="big"></div></div><button class="shut" type="button">Close</button></dialog>
 
 <script>
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -464,5 +517,7 @@ let last=innerWidth;
 new ResizeObserver(()=>{if(innerWidth!==last){last=innerWidth;box=zero()}draw()}).observe($('.sheet'));addEventListener('resize',draw);
 document.fonts.ready.then(draw);
 </script>
+<script src="more.js"></script>
+<script src="flip.js"></script>
 </body>
 </html>

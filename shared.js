@@ -57,9 +57,10 @@ function clickAway(closer){
     li.innerHTML='<button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Feedback</span></button>';
     $('.theme').closest('li').after(li);
   }
-  const move=$('.move'), btns=all('.say-it');let layer,pin,form,place,at,btn=btns[0];
+  $('.toolbar .say-it').insertAdjacentHTML('beforeend','<svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><b>Feedback</b>');
+  const btns=all('.say-it');let layer,pin,form,place,at,btn=btns[0];
   function mode(o){
-    move.setAttribute('aria-pressed',!o);btns.forEach(b=>b.setAttribute('aria-pressed',o));
+    btns.forEach(b=>b.setAttribute('aria-pressed',o));
     if(o&&!layer){layer=document.createElement('div');layer.className='catch';layer.onclick=e=>write(e.clientX,e.clientY);document.body.append(layer)}
     if(!o){layer?.remove();layer=null;close()}
   }
@@ -130,7 +131,6 @@ function clickAway(closer){
     mode(true);
     if(e.detail===0)write(innerWidth/2,innerHeight/2);else say(matchMedia('(pointer:coarse)').matches?'Tap anywhere to leave feedback':'Click anywhere to leave feedback. Esc to stop');
   });
-  move.onclick=()=>mode(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&layer){e.stopImmediatePropagation();mode(false);btn.focus()}});
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all('.pin:not(.is-linked)').forEach(p=>p!==pin&&p.remove())}});
 })();
