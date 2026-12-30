@@ -12,6 +12,10 @@
   .rail .more-sheet :is(a,button):hover{background:var(--ui-hover)}
   .rail .more-sheet .say [aria-pressed=true]{background:var(--fill);color:#fff}
   .more-sheet li:first-child{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--ui-line)}
+    .rail .more-sheet .theme{height:auto}
+  .rail:not([data-side=game]) .more-sheet .theme{display:grid;grid-template:1fr 1fr/56px 1fr;gap:0 18px;padding:8px 12px;justify-items:start}
+  .rail:not([data-side=game]) .more-sheet .theme .plug{grid-area:1/1/3}
+  .rail:not([data-side=game]) .more-sheet .theme span{grid-column:2;align-self:end}.rail:not([data-side=game]) .more-sheet .theme span:last-child{align-self:start}
   .rail .more [aria-expanded=true]>svg{background:var(--ui-hover)}
     .copied.from-more{left:16px!important;top:16px!important}
     .rail:has(.more-sheet:not([hidden]))~.note{top:16px;bottom:auto}

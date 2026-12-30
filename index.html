@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@300;400;900&family=Caveat:wght@700&display=swap">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
 try{document.documentElement.dataset.profile=localStorage.getItem('profile')==='game'?'game':'design'}catch{document.documentElement.dataset.profile='design'}</script>
 <style>
 @property --z{syntax:"<number>";inherits:true;initial-value:1}
@@ -125,7 +125,7 @@ h1 .job{font:italic 400 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing
 }
 @media (max-width:767px),(min-width:1200px) and (max-width:1411px){:root{--view:411px}}
 @supports (width:round(down,3px,2px)){@media (min-width:1412px){:root{--view:calc(round(down,570px*var(--z),190px)/var(--z))}}}
-@media (min-width:1200px){.toolbar{zoom:var(--z);left:min(50% + var(--rail)/2/var(--z),100% - var(--view) - 107px - (24px + var(--mx))/var(--z))!important;bottom:calc((24px + var(--my))/var(--z))!important}}
+
 
 .slot{position:relative;flex:1;min-height:150px}
 .portrait{position:absolute;inset:0;background:var(--img);user-select:none;-webkit-user-select:none}
@@ -275,12 +275,12 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
   </ul>
   <ul>
     <li><button class="theme" type="button" aria-label="Dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><span>Dark</span></button></li>
-    <li class="phone"><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+    <li class="phone"><a href="cv/Rene_Capuzzo_Product_Designer_CV.pdf" download aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
   </ul>
   <ul class="links">
     <li><button type="button" data-mail="renecapuzzo@gmail.com" aria-label="Copy email: renecapuzzo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email</span></button></li>
     <li><a href="https://www.linkedin.com/in/renecapuzzo/" target="_blank" rel="noopener" aria-label="LinkedIn (new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 11v5.500M8 7.700v.1M12 16.500V11M12 13.500c0-1.600 1-2.500 2.200-2.500s2 .9 2 2.500v3"/></svg><span>LinkedIn</span></a></li>
-    <li><a href="#" data-note="The CV is not here yet" aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
+    <li><a href="cv/Rene_Capuzzo_Product_Designer_CV.pdf" download aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span></a></li>
   </ul>
 </nav>
 
@@ -325,8 +325,8 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
             <h2>René</h2></div>
           <button class="stat xp" type="button" aria-label="XP 14+: years creating games"><small>XP</small>14+</button>
           <div class="slip-wrap" aria-hidden="true"><p class="slip of-xp">years creating games</p></div>
-          <button class="stat hp" type="button" aria-label="40 years old, but keep it a secret"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#d3302c" d="M25 45C12 35 3 27 4 15 5 5 18 2 25 12 32 2 45 5 46 15c1 12-8 20-21 30z"/><path fill="none" stroke="#fff" stroke-width="2.200" stroke-opacity=".55" d="M10 14c1-3 3-4 6-4"/></svg><b>40</b></button>
-          <div class="slip-wrap" aria-hidden="true"><p class="slip of-hp"><svg viewBox="0 0 50 50"><path fill="#28303f" d="M39 17c4-4 7-4 9-3-2 2-3 3-3 5 2 0 3 1 4 3-4 1-7 0-10-2z"/><path fill="#28303f" d="M22 5c12 0 19 8 19 20S34 45 22 45 4 37 4 25 10 5 22 5z"/><path fill="#fffdf4" d="M7 20c9-3 21-3 31 0 1 4 1 7-1 10-9 2-19 2-28 0-2-3-3-6-2-10z"/><path d="M12 21l6 3M33 21l-6 3"/><path stroke-width="3.500" d="M16 26.500v.1M29 26.500v.1"/></svg>years old, but keep it a secret</p></div>
+          <button class="stat hp" type="button" aria-label="1 life: it’s too short to only play Monopoly"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#d3302c" d="M25 45C12 35 3 27 4 15 5 5 18 2 25 12 32 2 45 5 46 15c1 12-8 20-21 30z"/><path fill="none" stroke="#fff" stroke-width="2.200" stroke-opacity=".55" d="M10 14c1-3 3-4 6-4"/></svg><b>1</b></button>
+          <div class="slip-wrap" aria-hidden="true"><p class="slip of-hp"><svg viewBox="0 0 50 50"><path fill="#4f9a4a" d="M9 24L25 10l16 14v18H9z"/><path fill="#d3302c" d="M5 25L25 7l20 18-4 3-16-14L9 28z"/><path fill="#fffdf4" d="M21 42V31h8v11z"/></svg>life’s too short to only play Monopoly</p></div>
         </div>
       </div>
     </section>
@@ -426,9 +426,6 @@ h3{font:italic 400 clamp(38px,2.8vw,40px)/1.05 "Instrument Serif",Georgia,serif}
   </section>
   <button class="close" type="button">Close</button>
 </aside>
-<div class="toolbar" role="group" aria-label="Tools">
-  <button class="say-it" type="button" aria-pressed="false" aria-label="Leave feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 118 8z"/></svg><span>Leave feedback</span></button>
-</div>
 <svg class="defs" aria-hidden="true"><filter id="cut" x="-15%" y="-15%" width="135%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".1 .22" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .13 0 0 0 0 .03 .7 0 0 0 -.3"/><feComposite in2="SourceGraphic" operator="in" result="brush"/><feOffset in="SourceAlpha" dx="-2.200" dy="-2.800"/><feGaussianBlur stdDeviation="1.400" result="lb"/><feComposite in="SourceAlpha" in2="lb" operator="out" result="low"/><feFlood flood-color="#3b1604" flood-opacity=".5"/><feComposite in2="low" operator="in" result="shade"/><feOffset in="SourceAlpha" dx="2.800" dy="3.200"/><feGaussianBlur stdDeviation=".9" result="hb"/><feComposite in="SourceAlpha" in2="hb" operator="out" result="high"/><feFlood flood-color="#ffeccb" flood-opacity=".3"/><feComposite in2="high" operator="in" result="light"/><feDropShadow in="SourceGraphic" dx="1" dy="1.800" stdDeviation="1" flood-color="#2a1204" flood-opacity=".45" result="drawn"/><feMerge><feMergeNode in="drawn"/><feMergeNode in="brush"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge></filter><linearGradient id="coral" x2=".4" y2="1"><stop offset="0" stop-color="#fb8465"/><stop offset="0.5" stop-color="#e35337"/><stop offset="1" stop-color="#b8331f"/></linearGradient><linearGradient id="red" x2=".4" y2="1"><stop offset="0" stop-color="#ee6a4b"/><stop offset="1" stop-color="#b32a1b"/></linearGradient><linearGradient id="leaf" x2=".4" y2="1"><stop offset="0" stop-color="#b4d65a"/><stop offset="1" stop-color="#5f8f2a"/></linearGradient><linearGradient id="gold" x2=".4" y2="1"><stop offset="0" stop-color="#ffdc7a"/><stop offset="1" stop-color="#cd8a22"/></linearGradient><linearGradient id="blue" x2=".4" y2="1"><stop offset="0" stop-color="#6fb0e2"/><stop offset="1" stop-color="#2a649e"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#dda66a"/><stop offset="1" stop-color="#a8693a"/></linearGradient><linearGradient id="wood2" x2="0" y2="1"><stop offset="0" stop-color="#a96e3c"/><stop offset="1" stop-color="#7c4823"/></linearGradient><linearGradient id="straw" x2=".4" y2="1"><stop offset="0" stop-color="#ffe68e"/><stop offset="1" stop-color="#eab444"/></linearGradient><linearGradient id="straw2" x2="0" y2="1"><stop offset="0" stop-color="#d99a35"/><stop offset="1" stop-color="#a96a20"/></linearGradient><linearGradient id="steel" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d5dfe4"/><stop offset="0.52" stop-color="#a5b3bb"/><stop offset="1" stop-color="#8d9ca5"/></linearGradient><linearGradient id="in" x2="0" y2="1"><stop offset="0" stop-color="#1f7ddb"/><stop offset="1" stop-color="#0a56a6"/></linearGradient><linearGradient id="sheet" x2="0" y2="1"><stop offset="0" stop-color="#d9b06a"/><stop offset="0.22" stop-color="#fbe9bd"/><stop offset="0.75" stop-color="#fbe9bd"/><stop offset="1" stop-color="#d3a862"/></linearGradient><linearGradient id="roll" x2="0" y2="1"><stop offset="0" stop-color="#e9c98a"/><stop offset="0.3" stop-color="#fff3d0"/><stop offset="0.65" stop-color="#ecc988"/><stop offset="1" stop-color="#a9753a"/></linearGradient><linearGradient id="band" x2="0" y2="1"><stop offset="0" stop-color="#d9503a"/><stop offset="0.3" stop-color="#f27a5e"/><stop offset="1" stop-color="#8f2115"/></linearGradient><radialGradient id="space" cx=".5" cy=".48" r=".55"><stop offset=".25" stop-color="#ffefcb"/><stop offset="1" stop-color="#e2a65c"/></radialGradient><linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="0"><stop stop-color="#4db3f0"/><stop offset="1" stop-color="#f06bc0"/></linearGradient></svg>
 <p class="note" role="status"></p>
 <script src="shared.js"></script>

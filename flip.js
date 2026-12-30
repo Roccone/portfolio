@@ -14,55 +14,10 @@ track.querySelectorAll('a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin',`<s
 track.querySelector('.more button')?.insertAdjacentHTML('afterbegin',`<svg class="base" viewBox="0 0 72 52" aria-hidden="true">${BASE}<g filter="url(#cut)"><path fill="#2a160a" stroke-width="1.500" d="M14 22v3.500a7 4.500 0 0014 0V22z"/><ellipse cx="21" cy="22" rx="7" ry="4.500" fill="url(#coral)"/><path fill="#2a160a" stroke-width="1.500" d="M29 22v3.500a7 4.500 0 0014 0V22z"/><ellipse cx="36" cy="22" rx="7" ry="4.500" fill="url(#gold)"/><path fill="#2a160a" stroke-width="1.500" d="M44 22v3.500a7 4.500 0 0014 0V22z"/><ellipse cx="51" cy="22" rx="7" ry="4.500" fill="url(#blue)"/></g></svg>`);
 track.insertAdjacentHTML('beforeend','<svg class="cube" viewBox="0 0 40 46" aria-hidden="true"><path fill="#8cc1f7" d="M20 1.500L38 13 20 24.500 2 13z"/><path fill="#2f7fe0" d="M2 13l18 11.500v20L2 33z"/><path fill="#1b57a6" d="M38 13L20 24.500v20L38 33z"/></svg>');
 const cube=track.lastElementChild;
-const ray=(d,n,from,fill)=>Array.from({length:n},(_,i)=>`<path fill="${fill}" d="${d}" transform="rotate(${from+i*360/n} 50 50)"/>`).join('');
-$('.theme').insertAdjacentHTML('beforeend',`<i class="coin" aria-hidden="true">
-<svg viewBox="0 0 100 100"><path fill="#27406b" stroke="none" d="M0 0h100v100H0z"/>
-<g stroke="#f3dfae" stroke-width="2.600">${Array.from({length:12},(_,i)=>`<path d="M50 5v7" transform="rotate(${i*30} 50 50)"/>`).join('')}</g>
-<path fill="#f6e3b0" stroke-linejoin="round" d="M60 17C36 13 17 29 17 50s19 37 43 33c-7-2-12-6-13-11 0-3 3-3 5-5-3 0-3-2-1-3 2 0 3-1 3-2-3-1-3-3 0-4 4 0 7-1 7-3-1-4-6-7-7-12-1-10 1-19 6-26z"/>
-<path d="M36 44c3-4 8-5 12-3M37 48c3-2 7-2 9 0-2 3-7 3-9 0zM44 64c2 2 4 2 6 1"/><circle cx="42" cy="48.500" r="1.300" fill="#241c15"/>
-<path fill="#f6e3b0" stroke-width="1.500" d="M76 34l2 5 5 1-4 3 1 6-4-3-5 3 1-6-4-3 6-1zM74 59l1.500 4 4 .5-3 2.500 1 4-3.500-2-4 2 1-4-3-2.500 4-.5z"/></svg>
-<svg viewBox="0 0 100 100"><path fill="#f7ead0" stroke="none" d="M0 0h100v100H0z"/>
-${ray('M50 5c6 6-5 10 1 16 3 3 4 5 4 9H45c0-7 5-8 2-14-2-5 0-8 3-11z',8,22.5,'#e2582a')}${ray('M50 4l6.500 27h-13z',8,0,'#f5b52e')}
-<circle cx="50" cy="50" r="23" fill="#f9ce54"/>
-<path d="M34 44c3-4 8-4 11-1M55 43c3-3 8-3 11 1M36 48c2-2 6-2 8 0-2 3-6 3-8 0zM56 48c2-2 6-2 8 0-2 3-6 3-8 0zM47 44c1 4 0 8-2 11 1 2 4 2 6 1M43 62c4-2 10-2 14 0-4 4-10 4-14 0z"/>
-<g fill="#241c15"><circle cx="40" cy="48.200" r="1.200"/><circle cx="60" cy="48.200" r="1.200"/></g></svg></i>`);
 const token=(b,name,art)=>{if(b){b.classList.add('tok',name);b.insertAdjacentHTML('afterbegin',`<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`)}};
 token(rail.querySelector('[data-mail]'),'t-mail','<g transform="rotate(-24 24 24)"><path fill="url(#roll)" d="M5 16.500h37v15H5c-2.200 0-3.700-3.400-3.700-7.500S2.800 16.500 5 16.500z"/><ellipse cx="42" cy="24" rx="4.200" ry="7.500" fill="#e6bf7c"/><path fill="none" stroke-width="1.200" d="M42.300 19.800c2 .6 2.500 7.200-.2 8-1.900.2-2.500-5-.6-5.800 1.200-.2 1.400 2.600.5 3.400"/><path fill="none" stroke="#8a5a2c" stroke-width="1.200" d="M3 28c10-1.600 24-1.300 36.500-.4"/><path fill="url(#band)" d="M18.500 16.500h7c-1.200 4.600-1.200 10.400 0 15h-7c-1.200-4.600-1.200-10.400 0-15z"/></g><path fill="url(#red)" d="M19 28.500l-3.500 11.800 4.300-2 2.700 3.700 2.500-11z"/><path fill="url(#red)" d="M21.500 18.300c2.300-.9 3.800.4 5.200 1.700 1.900.8 2.200 2.700 2 4.500.3 2.100-.9 3.500-2.500 4.600-1.500 1.500-3.300 1.500-5.100.8-2.100-.2-3.400-1.600-3.800-3.500-.8-1.900-.2-3.600 1-5 .6-1.700 1.600-2.700 3.200-3.100z"/><circle cx="22.800" cy="24.300" r="3" fill="none" stroke="#7a1a10" stroke-width="1.200"/>');
 const SAY='<path fill="#fffaf0" d="M9 8h30c3 0 5 2 5 5v15c0 3-2 5-5 5H24l-10 8 1.500-8H9c-3 0-5-2-5-5V13c0-3 2-5 5-5z"/><g stroke-width="1.300"><circle cx="14" cy="20.500" r="3.300" fill="url(#coral)"/><circle cx="24" cy="20.500" r="3.300" fill="url(#gold)"/><circle cx="34" cy="20.500" r="3.300" fill="url(#blue)"/></g>';
 token(rail.querySelector('.say button'),'t-say',SAY);
-const say=$('.toolbar .say-it');
-if(say){
-  say.querySelector('svg').classList.add('a');
-  say.insertAdjacentHTML('afterbegin',`<svg class="pic b" viewBox="0 0 48 48" aria-hidden="true">${SAY}</svg>`);
-  say.dataset.side=rail.dataset.side;
-}
-{
-  let held, at=[0,0];
-  const place=()=>{
-    if(!held)return;
-    const p=held.lastChild;
-    held.style.transform=`translate(${at[0]}px,${at[1]}px)`;
-    held.classList.toggle('left',at[0]+54+p.offsetWidth>innerWidth);held.classList.toggle('low',at[1]<68);
-  };
-  const drop=()=>{held?.remove();held=null};
-  const seen=e=>{
-    at=[e.clientX,e.clientY];
-    if(held)held.hidden=!e.target.closest?.('.catch,.toolbar');
-    place();
-  };
-  addEventListener('pointermove',seen);addEventListener('pointerdown',seen,true);
-  document.documentElement.addEventListener('pointerleave',()=>{if(held)held.hidden=true});
-  new MutationObserver(()=>{
-    const choosing=$('.catch')&&!$('.composer');
-    if(!choosing)return drop();
-    if(held||root.dataset.profile!=='game')return;
-    const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches, words=(mouse?'Click':'Tap')+' where you want to leave the feedback';
-    $('.note').textContent=words+(mouse?'. Esc to stop':'');
-    if(!mouse)return;
-    held=document.createElement('div');held.className='held';held.setAttribute('aria-hidden','true');held.innerHTML=`<i></i><p>${words}</p>`;
-    document.body.append(held);place();
-  }).observe(document.body,{childList:true});
-}
 token(rail.querySelector('[href*="linkedin"]'),'t-in','<path fill="url(#in)" d="M7 5h34c1.200 0 2 .8 2 2v34c0 1.200-.8 2-2 2H7c-1.200 0-2-.8-2-2V7c0-1.200.8-2 2-2z"/><path fill="#fff" stroke="none" d="M14.500 10.500a3.200 3.200 0 110 6.400 3.200 3.200 0 010-6.400zM10.500 19.500h7.200v15.300l1.500 2.200h-8.700l1.300-2.200V21.700zM21 19.500h6v2.200c1.400-1.700 3.200-2.600 5.300-2.600 3.700 0 5.500 2.500 5.500 6.500v9.200l1.300 2.200h-8l1.200-2.200v-8.300c0-2.100-.8-3.100-2.300-3.100-1.700 0-2.700 1.200-2.700 3.300v8.100l1.200 2.200H21l1.300-2.200V21.700z"/>');
 rail.querySelectorAll('[aria-label="Download CV"]').forEach(b=>token(b,'t-cv','<path fill="url(#sheet)" d="M9.500 9c1.500 9-1 19 .5 30h28.500c1.200-10-1.200-20 0-30z"/><path fill="url(#roll)" d="M6.500 4h35v8.500h-35z"/><path fill="url(#roll)" d="M6.500 36h35v8.500h-35z"/><g fill="#d9a962"><ellipse cx="6.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="6.500" cy="40.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="40.250" rx="2.800" ry="4.250"/></g><g fill="#5a2f14" stroke="none"><ellipse cx="6.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="6.500" cy="40.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="40.250" rx="1" ry="1.900"/></g><path fill="url(#red)" stroke-width="1.200" d="M14 16.500h7v7h-7z"/><path fill="none" stroke="#5a2f14" stroke-width="1.900" stroke-linecap="round" d="M25 18h9M25 22.500h7M15 27.500h19M15 32h14"/>'));
 function to(a){
@@ -79,7 +34,7 @@ addEventListener('resize',settle);settle();document.fonts.ready.then(settle);
 
 const pop=$('.pop');
 if(pop){
-  const parts=[['.top','X'],['h1','X'],['.rail','Y'],['.slot','Y'],['.col','Y'],['.wins','X'],['.toolbar .say-it','Y']].map(([s,axis])=>({el:$(s),axis}));
+  const parts=[['.top','X'],['h1','X'],['.rail','Y'],['.slot','Y'],['.col','Y'],['.wins','X']].map(([s,axis])=>({el:$(s),axis}));
   const [designer,maker]=pop.querySelectorAll(':scope>button'), prof=$('.prof');
   function mark(p){
     [[designer,p==='design'],[maker,p==='game']].forEach(([b,on])=>{b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'✓':''});
