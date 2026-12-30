@@ -19,7 +19,7 @@ token(rail.querySelector('[data-mail]'),'t-mail','<g transform="rotate(-24 24 24
 const SAY='<path fill="#fffaf0" d="M9 8h30c3 0 5 2 5 5v15c0 3-2 5-5 5H24l-10 8 1.500-8H9c-3 0-5-2-5-5V13c0-3 2-5 5-5z"/><g stroke-width="1.300"><circle cx="14" cy="20.500" r="3.300" fill="url(#coral)"/><circle cx="24" cy="20.500" r="3.300" fill="url(#gold)"/><circle cx="34" cy="20.500" r="3.300" fill="url(#blue)"/></g>';
 token(rail.querySelector('.say button'),'t-say',SAY);
 token(rail.querySelector('[href*="linkedin"]'),'t-in','<path fill="url(#in)" d="M7 5h34c1.200 0 2 .8 2 2v34c0 1.200-.8 2-2 2H7c-1.200 0-2-.8-2-2V7c0-1.200.8-2 2-2z"/><path fill="#fff" stroke="none" d="M14.500 10.500a3.200 3.200 0 110 6.400 3.200 3.200 0 010-6.400zM10.500 19.500h7.200v15.300l1.500 2.200h-8.700l1.300-2.200V21.700zM21 19.500h6v2.200c1.400-1.700 3.200-2.600 5.300-2.600 3.700 0 5.500 2.500 5.500 6.500v9.200l1.300 2.200h-8l1.200-2.200v-8.300c0-2.100-.8-3.100-2.300-3.100-1.700 0-2.700 1.200-2.700 3.300v8.100l1.200 2.200H21l1.300-2.200V21.700z"/>');
-rail.querySelectorAll('[aria-label="Download CV"]').forEach(b=>token(b,'t-cv','<path fill="url(#sheet)" d="M9.500 9c1.500 9-1 19 .5 30h28.500c1.200-10-1.200-20 0-30z"/><path fill="url(#roll)" d="M6.500 4h35v8.500h-35z"/><path fill="url(#roll)" d="M6.500 36h35v8.500h-35z"/><g fill="#d9a962"><ellipse cx="6.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="6.500" cy="40.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="40.250" rx="2.800" ry="4.250"/></g><g fill="#5a2f14" stroke="none"><ellipse cx="6.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="6.500" cy="40.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="40.250" rx="1" ry="1.900"/></g><path fill="url(#red)" stroke-width="1.200" d="M14 16.500h7v7h-7z"/><path fill="none" stroke="#5a2f14" stroke-width="1.900" stroke-linecap="round" d="M25 18h9M25 22.500h7M15 27.500h19M15 32h14"/>'));
+rail.querySelectorAll('[href$="_CV.pdf"],[aria-label="Download CV"]').forEach(b=>token(b,'t-cv','<path fill="url(#sheet)" d="M9.500 9c1.500 9-1 19 .5 30h28.500c1.200-10-1.200-20 0-30z"/><path fill="url(#roll)" d="M6.500 4h35v8.500h-35z"/><path fill="url(#roll)" d="M6.500 36h35v8.500h-35z"/><g fill="#d9a962"><ellipse cx="6.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="8.250" rx="2.800" ry="4.250"/><ellipse cx="6.500" cy="40.250" rx="2.800" ry="4.250"/><ellipse cx="41.500" cy="40.250" rx="2.800" ry="4.250"/></g><g fill="#5a2f14" stroke="none"><ellipse cx="6.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="8.250" rx="1" ry="1.900"/><ellipse cx="6.500" cy="40.250" rx="1" ry="1.900"/><ellipse cx="41.500" cy="40.250" rx="1" ry="1.900"/></g><path fill="url(#red)" stroke-width="1.200" d="M14 16.500h7v7h-7z"/><path fill="none" stroke="#5a2f14" stroke-width="1.900" stroke-linecap="round" d="M25 18h9M25 22.500h7M15 27.500h19M15 32h14"/>'));
 function to(a){
   if(!a)return;
   const s=a.querySelector('.base'), q=s.getBoundingClientRect(), t=track.getBoundingClientRect();
@@ -97,7 +97,11 @@ async function close(){
   }
   const b=from.querySelector('button');b.classList.remove('is-out');show.close();b.focus({preventScroll:true});closing=false;
 }
-all('.games li').forEach(li=>li.querySelector('button').onclick=()=>open(li));
+all('.games li').forEach(li=>{
+  const b=li.querySelector('button');b.onclick=()=>open(li);
+  const load=()=>li.querySelector('template').content.querySelectorAll('img').forEach(i=>new Image().src=i.getAttribute('src'));
+  b.addEventListener('pointerenter',load,{once:true});b.addEventListener('focus',load,{once:true});
+});
 show.addEventListener('cancel',e=>{e.preventDefault();close()});
 show.onclick=e=>{if(!e.target.closest('.big')||e.target.closest('.shut'))close()};
 

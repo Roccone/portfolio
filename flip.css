@@ -124,8 +124,7 @@ h1[data-side=game] .ask{color:#ad2f00;white-space:nowrap}h1[data-side=game] .res
 .slip{will-change:transform;position:absolute;z-index:0;margin:0;padding:8px 14px 10px;background:linear-gradient(#0000 90%,#4a90c833 90%) 0 6px/100% 24px,#fffdf4;color:#28303f;font:700 23px/24px Caveat,cursive;visibility:hidden;clip-path:polygon(0 3%,9% 0,24% 3%,41% 0,60% 3%,80% 0,100% 4%,98% 30%,100% 62%,98% 97%,82% 100%,63% 97%,45% 100%,22% 97%,2% 100%,2% 70%,0 40%);transition:transform .28s cubic-bezier(.3,1.2,.5,1),visibility 0s .28s}
 .slip-wrap{will-change:transform;position:absolute;inset:0;pointer-events:none;filter:drop-shadow(1px 3px 4px #0005)}
 .of-xp{left:2cqi;top:5cqi;padding:8px 18px 18px;white-space:nowrap}
-.of-hp{right:5cqi;bottom:5cqi;width:212px;padding:8px 12px 10px 30px}
-.of-hp svg{float:right;width:50px;height:50px;margin:6px 0 0 6px;stroke:#28303f;stroke-width:2.2}
+.of-hp{right:5cqi;bottom:5cqi;width:max-content;padding:8px 18px 10px 30px}
 .stat:is(:hover,:focus)+.slip-wrap .slip{visibility:visible;transition-delay:0s}
 .stat:is(:hover,:focus)+.slip-wrap .of-xp{transform:translate(0,-100%) rotate(-3deg)}
 .stat:is(:hover,:focus)+.slip-wrap .of-hp{transform:translate(100%,0) rotate(-4deg)}
@@ -154,6 +153,7 @@ h1[data-side=game] .ask{color:#ad2f00;white-space:nowrap}h1[data-side=game] .res
 .gart{position:relative;flex:1;align-self:stretch;min-height:0;overflow:hidden;display:grid;place-items:center;border:2.2px solid var(--ink);border-radius:3cqi;font:max(13px,5.2cqi)/1.25 "DM Sans",sans-serif}
 .gart.todo{background:repeating-linear-gradient(-52deg,#0000 0 7px,#241c1524 7px 8.500px),#f1e4c9}.gart.todo span{padding:.2em .6em;background:#f1e4c9}
 .gart.dark{background:#101c30}.gart>svg{position:absolute;inset:0;width:100%;height:100%;stroke:url(#pb);stroke-width:2}.gart img{position:relative;width:42cqi;height:auto}
+.gart.wash{background:#fbf4e3}.gart .stain{position:absolute;left:-6%;top:0;width:112%;height:100%}.gart .box{width:66cqi;margin-top:4cqi;filter:drop-shadow(1px 5px 5px #5a300080)}
 .gtag{position:absolute;z-index:1;right:8cqi;top:8cqi;padding:.05em .5em .15em;border:2px solid var(--ink);border-radius:5px;background:#fff9ec;font:400 max(14px,6cqi)/1.25 var(--game);letter-spacing:.02em}
 .gname{position:relative;z-index:1;align-self:stretch;margin:-6cqi 4cqi 1cqi;padding:.02em .2em .16em;border:2.2px solid var(--ink);border-radius:4px 7px 5px 6px;background:var(--grain),#fff9ec;font:italic 400 max(18px,14cqi)/1.05 "Instrument Serif",Georgia,serif}
 
@@ -170,6 +170,10 @@ h1[data-side=game] .ask{color:#ad2f00;white-space:nowrap}h1[data-side=game] .res
 .big .gface:last-child .gart{flex:0 0 56%}
 .gbody{flex:1;align-self:stretch;min-height:0;margin-top:-4.5cqi;padding:5.5cqi 5cqi 4cqi;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;border:2.2px solid var(--ink);border-radius:3cqi;background:var(--grain),#fbf3e2}
 .gbody p{margin:0;font:max(15px,5cqi)/1.4 "DM Sans",sans-serif}
+.gart.full{background:#f0d6a8}.gart.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big .gface:last-child .gart.full img{object-position:12% 50%}
+.big .gface:last-child .gart:has(~.story){flex:1}.big .gart:has(~.story) .box{position:absolute;left:0;top:4%;width:80%;height:calc(92% - 6cqi);margin:0;object-fit:contain}
+.gbody.story{flex:none;gap:12px}.show:is(.g-sukkube,.g-spara) .big{width:min(84vw,59vh,620px)}.story .gread{padding:0 1em;font-size:max(19px,5.6cqi);white-space:nowrap}.story p{font-size:max(15px,4.1cqi);text-wrap:pretty}
 .gread{display:inline-flex;align-items:center;min-height:max(44px,13cqi);padding:0 1.3em;border:2.2px solid var(--ink);border-radius:14px 9px 13px 8px/9px 13px 8px 14px;background:var(--orange);color:var(--ink);font:400 max(20px,6.5cqi)/1 var(--game);letter-spacing:.02em;text-decoration:none;box-shadow:2px 3px 0 var(--ink)}
 .gread:hover{translate:1px 1px;box-shadow:1px 2px 0 var(--ink)}
 .gread:focus-visible{outline-color:#0050c8}
@@ -195,7 +199,7 @@ h1[data-side=game] .ask{color:#ad2f00;white-space:nowrap}h1[data-side=game] .res
   .equip{gap:14px 12px}
   .top[data-side=game]{position:absolute;padding:3px 10px 7px 6px}
   .top[data-side=game] .prof span.b{display:none}.top[data-side=game] .prof span:last-child{display:grid}.top[data-side=game] .prof{gap:8px}
-  .of-hp{right:2cqi;width:200px;padding:18px 10px 10px 16px}.stat:is(:hover,:focus)+.slip-wrap .of-hp{transform:translate(0,100%) rotate(-3deg)}
+  .of-hp{right:2cqi;padding:18px 18px 10px 16px}.stat:is(:hover,:focus)+.slip-wrap .of-hp{transform:translate(0,100%) rotate(-3deg)}
     .rail[data-side=game]{padding:0 4px;height:74px;border-radius:0;filter:none;background:var(--old) -10px 0/calc(100% + 26px) calc(100% + 14px) no-repeat}
   .rail[data-side=game] :is(a,button){height:69px;gap:2px;font-size:15px;line-height:17px}
   .rail[data-side=game] :is(a,button)>svg{padding:6px 10px}.rail[data-side=game] ul:first-child :is(a,button)>.base{width:56px;height:40px}.rail[data-side=game] ul:first-child :is(a,button){align-content:end;padding-bottom:3px}
@@ -211,5 +215,6 @@ h1[data-side=game] .ask{color:#ad2f00;white-space:nowrap}h1[data-side=game] .res
   .rail[data-side=game] .cube{width:31px;height:36px}
 }
 @media (max-width:767px) and (max-height:600px){.rail[data-side=game] .more-sheet .tok{height:66px}.rail[data-side=game] .more-sheet .tok>.pic{width:36px;height:36px}}
+@media (max-width:359px){.show:is(.g-sukkube,.g-spara) .big{width:min(92vw,62vh)}.gbody.story{gap:8px;padding:4.5cqi 4cqi 3cqi}.story p{font-size:14px;line-height:1.35}.story .gread{font-size:18px}}
 @media (max-width:374px){.equip div{gap:4px}.equip svg{width:40px;height:37px}.equip strong{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.cube.is-ready,.slip,.games button{transition:none!important}}

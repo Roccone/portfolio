@@ -3,7 +3,7 @@
   first.insertAdjacentHTML('beforeend','<li class="more"><button type="button" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500" stroke-linecap="round"/></svg><span>More</span></button></li>');
   const btn=first.querySelector('.more button'), sheet=document.createElement('ul');
   sheet.className='more-sheet';sheet.id='more';sheet.hidden=true;rail.append(sheet);
-  const items=['.theme','.say button','.links [href*="linkedin"]','.links [aria-label="Download CV"]','.links [data-mail]'].map(s=>rail.querySelector(s)?.closest('li')).filter(Boolean);
+  const items=['.theme','.say button','.links [href*="linkedin"]','.links :is([href$="_CV.pdf"],[aria-label="Download CV"])','.links [data-mail]'].map(s=>rail.querySelector(s)?.closest('li')).filter(Boolean);
   const marks=items.map(li=>{const m=document.createComment('');li.before(m);return m});
   const open=o=>{sheet.hidden=!o;btn.setAttribute('aria-expanded',o)};
   const phone=matchMedia('(max-width:767px)');
